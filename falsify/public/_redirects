@@ -1,0 +1,2 @@
+# Cloudflare Pages SPA fallback (replaces the old vercel.json rewrite).
+/*  /index.html  200

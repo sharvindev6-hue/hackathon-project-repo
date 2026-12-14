@@ -1,0 +1,20 @@
+# Cloudflare Pages security headers for Studium.
+# Mirrors cloudflare/security-worker/src/index.js (CSP_BY_APP.studium) —
+# keep the two in sync. Effective on Pages with or without the Worker.
+# Note: Permissions-Policy is set by the Worker when it fronts this app;
+# Pages _headers cannot vary it per app beyond this file, so Studium ships
+# the restrictive microphone=() here.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com https://challenges.cloudflare.com; connect-src 'self' https:; frame-src https://accounts.google.com https://challenges.cloudflare.com; img-src 'self' data: blob: https://lh3.googleusercontent.com https://picsum.photos https://fastly.picsum.photos; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; media-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), midi=(), display-capture=(), interest-cohort=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-origin
+
+# The service worker itself must never be cached long: a stale SW is a
+# stale-code channel. (The Worker enforces the same rule when fronting.)
+/sw.js
+  Cache-Control: no-cache

@@ -1,0 +1,530 @@
+/*
+ * StaticDiagrams styles — honest steppers/selectors for the 9 formerly-
+ * Static topics (contract C2). Consumes Studium brand tokens only
+ * (var(--primary) teal, var(--accent) amber graphics-only, --ink,
+ * --ink-2, --border / --border-strong, --paper/--bg, success/error),
+ * mirroring widgets.css. No gradients, no heavy shadows: borders and
+ * tint carry the hierarchy. Every interactive target is >= 44px.
+ */
+
+.sd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  min-width: 0;
+}
+
+.sd-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sd-intro,
+.sd-scenario {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink, #1c2321);
+}
+
+.sd-scenario {
+  padding: 10px 12px;
+  border: 1px solid var(--border, #e4ded2);
+  border-radius: 10px;
+  background: var(--bg, #fbfaf7);
+}
+
+.sd-mono {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+/* ---------- controls (steppers / selectors, all real buttons) ---------- */
+
+.sd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--primary, #0e6b5e);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sd-btn--secondary {
+  background: var(--surface, #ffffff);
+  color: var(--ink, #1c2321);
+  border-color: var(--border-strong, #9a8f79);
+}
+
+.sd-btn[aria-pressed="true"] {
+  background: var(--primary-tint, #e3f0ed);
+  border-color: var(--primary, #0e6b5e);
+  color: var(--primary-hover, #0a554b);
+}
+
+.sd-btn:hover:not(:disabled) {
+  background: var(--primary-hover, #0a554b);
+}
+
+.sd-btn--secondary:hover:not(:disabled) {
+  background: var(--primary-tint, #e3f0ed);
+}
+
+.sd-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sd-btn:focus-visible,
+.sd-choice:focus-visible {
+  outline: 2px solid var(--primary, #0e6b5e);
+  outline-offset: 2px;
+}
+
+.sd-step-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  color: var(--ink-2, #5b6561);
+  margin-left: auto;
+}
+
+/* ---------- choice cards (modelling stages, sampling designs) ---------- */
+
+.sd-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sd-cycle-cell {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sd-cycle-arrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary, #0e6b5e);
+}
+
+.sd-choice {
+  flex: 1 1 auto;
+  min-height: 44px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, #9a8f79);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #1c2321);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sd-choice:hover {
+  background: var(--primary-tint, #e3f0ed);
+  border-color: var(--primary, #0e6b5e);
+}
+
+.sd-choice[aria-pressed="true"] {
+  background: var(--primary-tint, #e3f0ed);
+  border-color: var(--primary, #0e6b5e);
+  box-shadow: inset 0 0 0 1px var(--primary, #0e6b5e);
+}
+
+.sd-choice__title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sd-choice__sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2, #5b6561);
+}
+
+/* ---------- detail / callout panels ---------- */
+
+.sd-detail {
+  padding: 14px 16px;
+  border: 1px solid var(--border, #e4ded2);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.sd-detail p {
+  margin: 8px 0 0;
+}
+
+.sd-detail__heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink, #1c2321);
+}
+
+.sd-callout {
+  padding: 10px 12px;
+  border-left: 4px solid var(--accent, #e8a33d);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-2, #f2eee5);
+}
+
+.sd-callout strong {
+  /* Amber as text uses only the sanctioned dark amber ink. */
+  color: var(--accent-ink, #8c5a08);
+}
+
+/* ---------- code trace ---------- */
+
+.sd-code {
+  padding: 14px;
+  border: 1px solid var(--border, #e4ded2);
+  border-radius: 12px;
+  background: var(--bg, #fbfaf7);
+  overflow-x: auto;
+}
+
+.sd-code pre {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink, #1c2321);
+}
+
+.sd-code__line {
+  display: block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  white-space: pre;
+}
+
+.sd-code__line.is-active {
+  background: var(--primary-tint, #e3f0ed);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--primary, #0e6b5e);
+}
+
+.sd-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border, #e4ded2);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+}
+
+.sd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sd-table th,
+.sd-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border, #e4ded2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sd-table thead th {
+  background: var(--surface-2, #f2eee5);
+  font-weight: 700;
+}
+
+.sd-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sd-table tbody tr.is-current td {
+  background: var(--primary-tint, #e3f0ed);
+}
+
+.sd-output {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-strong, #9a8f79);
+  border-radius: 10px;
+  background: var(--bg, #fbfaf7);
+  font-size: 14.5px;
+}
+
+.sd-output strong {
+  color: var(--primary-hover, #0a554b);
+}
+
+/* ---------- SVG diagrams (modelling cycle, views, tree, sampling) ---------- */
+
+.sd-svg-label {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--ink, #1c2321);
+}
+
+.sd-svg-node-label {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--ink, #1c2321);
+}
+
+.sd-svg-node-step {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  fill: var(--ink-2, #5b6561);
+}
+
+.sd-svg-small {
+  font-family: inherit;
+  font-size: 11.5px;
+  fill: var(--ink-2, #5b6561);
+}
+
+.sd-svg-small--strong {
+  font-weight: 700;
+  fill: var(--ink, #1c2321);
+}
+
+.sd-svg-arrow {
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--primary, #0e6b5e);
+}
+
+.sd-svg-root-text {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--ink, #1c2321);
+}
+
+.sd-cycle-node {
+  fill: var(--surface, #ffffff);
+  stroke: var(--border-strong, #9a8f79);
+  stroke-width: 2;
+}
+
+.sd-cycle-node.is-visited {
+  fill: var(--surface-2, #f2eee5);
+  stroke: var(--ink, #1c2321);
+}
+
+.sd-cycle-node.is-selected {
+  fill: var(--primary-tint, #e3f0ed);
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 3.5;
+}
+
+.sd-cycle-return {
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.sd-grid-line {
+  stroke: #e7e2d6;
+  stroke-width: 1;
+}
+
+.sd-view-outline {
+  fill: var(--surface, #ffffff);
+  fill-opacity: 0.55;
+  stroke: var(--ink, #1c2321);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sd-view-inner {
+  fill: none;
+  stroke: var(--ink, #1c2321);
+  stroke-width: 2;
+}
+
+.sd-view-panel.is-selected .sd-view-outline {
+  fill: var(--primary-tint, #e3f0ed);
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 3.5;
+}
+
+.sd-view-panel.is-selected .sd-view-inner {
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 3;
+}
+
+.sd-view-edge {
+  stroke: var(--ink, #1c2321);
+  stroke-width: 1.5;
+}
+
+.sd-view-panel.is-selected .sd-view-edge {
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 2.5;
+}
+
+.sd-align-line {
+  stroke: var(--border-strong, #9a8f79);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.sd-tree-root {
+  fill: var(--primary-tint, #e3f0ed);
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 2;
+}
+
+.sd-tree-line {
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 2;
+}
+
+.sd-pop-block {
+  fill: var(--surface, #ffffff);
+  stroke: var(--border-strong, #9a8f79);
+  stroke-width: 1.5;
+}
+
+.sd-dot {
+  fill: var(--surface, #ffffff);
+  stroke: var(--ink-2, #5b6561);
+  stroke-width: 1.5;
+}
+
+/* Sampled vs not is fill-vs-hollow (second channel), never colour alone. */
+.sd-dot.is-sampled {
+  fill: var(--primary, #0e6b5e);
+  stroke: var(--ink, #1c2321);
+  stroke-width: 1.5;
+}
+
+/* ---------- derivative tree (HTML leaves under the SVG root) ---------- */
+
+.sd-example-line {
+  font-size: 15.5px;
+}
+
+.sd-example {
+  font-weight: 700;
+}
+
+.sd-tree-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sd-leaf {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--border, #e4ded2);
+  border-top: 3px solid var(--primary, #0e6b5e);
+  border-radius: 10px;
+  background: var(--bg, #fbfaf7);
+}
+
+.sd-leaf__label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-2, #5b6561);
+}
+
+.sd-leaf__mono {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink, #1c2321);
+  overflow-wrap: anywhere;
+}
+
+.sd-leaf__note {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2, #5b6561);
+}
+
+.sd-result {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--primary, #0e6b5e);
+  border-radius: 10px;
+  background: var(--primary-tint, #e3f0ed);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-hover, #0a554b);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- small screens: stack cards, keep 44px targets ---------- */
+
+@media (max-width: 560px) {
+  .sd-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sd-controls .sd-btn {
+    flex: 1 1 auto;
+  }
+
+  .sd-step-count {
+    margin-left: 0;
+  }
+}
+
+/* ---------- motion: transitions only when motion is welcome ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sd-btn,
+  .sd-choice {
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-stack *,
+  .sd-stack *::before,
+  .sd-stack *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

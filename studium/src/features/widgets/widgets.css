@@ -1,0 +1,819 @@
+/*
+ * Studium interactive-widget kit styles.
+ * Imported by WidgetShell.tsx only; classes are `studium-` prefixed so the
+ * kit can live inside any Lesson card without colliding with the app shell
+ * (src/styles.css) or the study-tools sheet.
+ *
+ * Brand tokens: the app defines --ink / --primary (teal) / --accent (amber)
+ * in src/styles.css. This sheet maps the widget vocabulary
+ * (--paper / --teal / --amber …) onto those tokens with hex fallbacks, so
+ * widgets stay Studium-calm even if a token is renamed upstream.
+ * Flat by design: no gradients, no heavy shadows — borders and tint do the work.
+ */
+
+.studium-widget {
+  --studium-paper: var(--paper, var(--surface, #ffffff));
+  --studium-ink: var(--ink, #1c2321);
+  --studium-ink-2: var(--ink-2, #5b6561);
+  --studium-teal: var(--teal, var(--primary, #0e6b5e));
+  --studium-teal-dark: var(--teal-dark, var(--primary-hover, #0a554b));
+  --studium-teal-tint: var(--teal-tint, var(--primary-tint, #e3f0ed));
+  --studium-amber: var(--amber, var(--accent, #e8a33d));
+  --studium-amber-ink: var(--amber-ink, var(--accent-ink, #8c5a08));
+  --studium-border: var(--border, #e4ded2);
+  --studium-border-strong: var(--border-strong, #9a8f79);
+  --studium-success: var(--success, #14713e);
+  --studium-success-bg: var(--success-bg, #e7f6ec);
+  --studium-error: var(--error, #b42318);
+  --studium-error-bg: var(--error-bg, #fef3f2);
+  --studium-focus: var(--studium-teal);
+
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--studium-paper);
+  color: var(--studium-ink);
+  border: 1px solid var(--studium-border);
+  border-radius: var(--radius-card, 16px);
+  padding: 20px;
+  font-family: inherit;
+  line-height: 1.55;
+}
+.studium-widget *,
+.studium-widget *::before,
+.studium-widget *::after {
+  box-sizing: border-box;
+}
+
+/* Visible keyboard focus everywhere inside a widget (44px targets below). */
+.studium-widget :focus-visible {
+  outline: 2px solid var(--studium-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Screen-reader-only text (also exposed unprefixed as `.visually-hidden`). */
+.studium-visually-hidden,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- shell: header + stepper ---------- */
+
+.studium-widget__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studium-widget__title {
+  font-family: "Fraunces", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--studium-ink);
+}
+.studium-widget__steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.studium-widget__step {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--studium-border);
+  background: var(--studium-paper);
+  color: var(--studium-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.studium-widget__step[aria-current="step"] {
+  background: var(--studium-teal-tint);
+  border-color: var(--studium-teal);
+  color: var(--studium-teal-dark);
+}
+
+/* ---------- phases, prompts, options, buttons ---------- */
+
+.studium-widget__phase {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--studium-border);
+}
+.studium-widget__prompt {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.studium-widget__hint {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--studium-ink-2);
+}
+.studium-widget__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.studium-widget__option {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--studium-border-strong);
+  background: var(--studium-paper);
+  color: var(--studium-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+.studium-widget__option:hover {
+  background: var(--studium-teal-tint);
+  border-color: var(--studium-teal);
+}
+.studium-widget__option[aria-pressed="true"],
+.studium-widget__option.is-selected {
+  background: var(--studium-teal-tint);
+  border-color: var(--studium-teal);
+  color: var(--studium-teal-dark);
+  font-weight: 600;
+}
+.studium-widget__option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.studium-widget__option.is-correct {
+  background: var(--studium-success-bg);
+  border-color: var(--studium-success);
+  color: var(--studium-success);
+  font-weight: 600;
+}
+.studium-widget__option.is-incorrect {
+  background: var(--studium-error-bg);
+  border-color: var(--studium-error);
+  color: var(--studium-error);
+}
+
+.studium-widget__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--studium-teal);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease-out;
+}
+.studium-widget__btn:hover:not(:disabled) {
+  background: var(--studium-teal-dark);
+}
+.studium-widget__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.studium-widget__btn--secondary {
+  background: var(--studium-paper);
+  color: var(--studium-ink);
+  border-color: var(--studium-border-strong);
+}
+.studium-widget__btn--secondary:hover:not(:disabled) {
+  background: var(--studium-teal-tint);
+}
+.studium-widget__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Prediction / check free-text entry */
+.studium-widget__entry-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.studium-widget__input {
+  min-height: 44px;
+  min-width: 0;
+  flex: 1 1 180px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--studium-border-strong);
+  background: var(--studium-paper);
+  color: var(--studium-ink);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* ---------- explore area + locked overlay ---------- */
+
+.studium-widget__explore {
+  position: relative;
+  margin-top: 16px;
+}
+.studium-widget__explore-inner {
+  min-width: 0;
+}
+.studium-widget__explore-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.studium-widget__explore--locked .studium-widget__explore-inner {
+  pointer-events: none;
+}
+.studium-widget__overlay-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--studium-amber-ink);
+  background: color-mix(in srgb, var(--studium-paper) 78%, transparent);
+  pointer-events: none;
+}
+.studium-widget__overlay-note span {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--studium-amber);
+  background: var(--studium-paper);
+}
+.studium-widget__prediction {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  color: var(--studium-ink-2);
+}
+.studium-widget__prediction strong {
+  color: var(--studium-teal-dark);
+}
+
+/* ---------- check feedback ---------- */
+
+.studium-widget__feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--studium-border);
+  font-size: 15px;
+}
+.studium-widget__feedback p {
+  margin: 0;
+}
+.studium-widget__feedback p + p {
+  margin-top: 6px;
+}
+.studium-widget__feedback--correct {
+  background: var(--studium-success-bg);
+  border-color: var(--studium-success);
+  color: var(--studium-ink);
+}
+.studium-widget__feedback--correct strong {
+  color: var(--studium-success);
+}
+.studium-widget__feedback--incorrect {
+  background: var(--studium-error-bg);
+  border-color: var(--studium-error);
+  color: var(--studium-ink);
+}
+.studium-widget__feedback--incorrect strong {
+  color: var(--studium-error);
+}
+
+/* ---------- canvas + controls (primitives) ---------- */
+
+/* SVG canvases scale to the container width via their viewBox. The paper
+ * tint (§2: manipulable space vs reading space) and a small radius separate
+ * the canvas from the white card even when used bare, with no wrapper. */
+.studium-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 8px;
+  background: var(--bg, #fbfaf7);
+}
+/* Optional framed wrapper for a canvas: same paper interior, shell-matching
+ * border/radius/padding. Additive — bare .studium-canvas keeps working. */
+.studium-widget__canvas {
+  margin-top: 16px;
+  padding: 8px;
+  border: 1px solid var(--studium-border);
+  border-radius: 12px;
+  background: var(--bg, #fbfaf7);
+}
+.studium-widget__canvas .studium-canvas {
+  background: transparent;
+}
+.studium-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 14px;
+}
+
+.studium-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 240px;
+  min-height: 44px;
+  min-width: 0;
+}
+.studium-slider-row__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--studium-ink);
+  white-space: nowrap;
+}
+.studium-slider-row__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+/* 28px thumb inside the 44px-tall input: a real handle to grab.
+ * Track fill is a flat two-colour hard stop (teal up to the thumb, muted
+ * beyond) driven by --studium-slider-fill, set by SliderRow from
+ * value/min/max — a data display, not a decorative gradient. With no var
+ * set the fill is 0% and the track renders flat muted, as before. */
+.studium-slider-row__input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--studium-teal) 0 var(--studium-slider-fill, 0%),
+    var(--studium-border-strong) var(--studium-slider-fill, 0%) 100%
+  );
+}
+.studium-slider-row__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 50%;
+  border: 2px solid var(--studium-paper);
+  background: var(--studium-teal);
+  cursor: grab;
+}
+.studium-slider-row__input:hover::-webkit-slider-thumb {
+  background: var(--studium-teal-dark);
+}
+.studium-slider-row__input:active::-webkit-slider-thumb {
+  background: var(--studium-teal-dark);
+  cursor: grabbing;
+}
+.studium-slider-row__input:disabled::-webkit-slider-thumb {
+  background: var(--studium-ink-2);
+  cursor: not-allowed;
+}
+.studium-slider-row__input::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--studium-teal) 0 var(--studium-slider-fill, 0%),
+    var(--studium-border-strong) var(--studium-slider-fill, 0%) 100%
+  );
+}
+.studium-slider-row__input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--studium-paper);
+  background: var(--studium-teal);
+  cursor: grab;
+}
+.studium-slider-row__input:hover::-moz-range-thumb {
+  background: var(--studium-teal-dark);
+}
+.studium-slider-row__input:active::-moz-range-thumb {
+  background: var(--studium-teal-dark);
+  cursor: grabbing;
+}
+.studium-slider-row__input:disabled::-moz-range-thumb {
+  background: var(--studium-ink-2);
+  cursor: not-allowed;
+}
+.studium-slider-row__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.studium-slider-row__value {
+  min-width: 3.25em;
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  color: var(--studium-teal-dark);
+  white-space: nowrap;
+}
+
+.studium-readout {
+  margin: 10px 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  color: var(--studium-ink);
+}
+.studium-readout:first-of-type {
+  margin-top: 14px;
+}
+
+/* ---------- stepper (discrete counts: pieces, chips, blocks) ---------- */
+
+/* Row: [optional label] − button / mono value / + button. Every target is
+ * 44px with an 8px gap (§2/§5); replaces per-widget inline stepper styles. */
+.studium-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.studium-stepper__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--studium-ink);
+}
+.studium-stepper__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--studium-border-strong);
+  background: var(--studium-paper);
+  color: var(--studium-ink);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.studium-stepper__btn:hover:not(:disabled) {
+  background: var(--studium-teal-tint);
+  border-color: var(--studium-teal);
+}
+.studium-stepper__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.studium-stepper__value {
+  min-width: 2.6em;
+  text-align: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--studium-ink);
+}
+
+/* ---------- integer chips ---------- */
+
+/* Positive chip by default (teal disc, mono label); --neg is the paper disc
+ * with an amber ring (amber as a graphic/border only, never text, §2);
+ * --cancelled greys a chip out with a dashed border + strike-through.
+ * --cancelled is declared last so it wins when combined with --neg. */
+.studium-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 2px solid var(--studium-teal-dark);
+  background: var(--studium-teal);
+  color: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+.studium-chip--neg {
+  border: 2.5px solid var(--studium-amber);
+  background: var(--bg, #fbfaf7);
+  color: var(--studium-ink);
+}
+.studium-chip--cancelled {
+  border: 2px dashed var(--studium-border-strong);
+  background: #edebe6;
+  color: var(--studium-ink-2);
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+.studium-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+/* ---------- HTML drag handle ---------- */
+
+/* 44px grab affordance for HTML (non-SVG) drag bars. The 2x3 grip is drawn
+ * with borders/shapes only — one 4px dot (::before) plus box-shadow copies;
+ * no gradient dots, per the flat brand rule. For SVG points use
+ * .studium-point (DraggablePoint) instead. */
+.studium-drag-handle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--studium-border-strong);
+  background: var(--studium-paper);
+  color: var(--studium-ink-2);
+  font-family: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+.studium-drag-handle::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 6.5px);
+  top: calc(50% - 11px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--studium-ink-2);
+  box-shadow:
+    9px 0 0 var(--studium-ink-2),
+    0 9px 0 var(--studium-ink-2),
+    9px 9px 0 var(--studium-ink-2),
+    0 18px 0 var(--studium-ink-2),
+    9px 18px 0 var(--studium-ink-2);
+}
+.studium-drag-handle:hover {
+  border-color: var(--studium-teal);
+}
+.studium-drag-handle:hover::before {
+  background: var(--studium-teal-dark);
+  box-shadow:
+    9px 0 0 var(--studium-teal-dark),
+    0 9px 0 var(--studium-teal-dark),
+    9px 9px 0 var(--studium-teal-dark),
+    0 18px 0 var(--studium-teal-dark),
+    9px 18px 0 var(--studium-teal-dark);
+}
+.studium-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* SVG axes / graph furniture */
+.studium-axis-grid {
+  stroke: var(--studium-border);
+  stroke-width: 1;
+}
+.studium-axis-line {
+  stroke: var(--studium-border-strong);
+  stroke-width: 1.5;
+}
+.studium-axis-label {
+  fill: var(--studium-ink-2);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+}
+.studium-graph-line {
+  stroke: var(--studium-teal);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* Draggable SVG point: generous hit area, visible keyboard ring. */
+.studium-point {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.studium-point:active {
+  cursor: grabbing;
+}
+.studium-point:focus-visible {
+  /* Outline tracks the <g> bounding box (the 44px hit area) where the
+     browser supports SVG-element outlines; the dashed ring below remains
+     the indicator everywhere else — never focus-invisible. */
+  outline: 2px solid var(--studium-focus);
+  outline-offset: 2px;
+}
+.studium-point__hit {
+  fill: transparent;
+  pointer-events: all;
+}
+.studium-point__body {
+  fill: var(--studium-amber);
+  stroke: var(--studium-ink);
+  stroke-width: 2;
+  pointer-events: none;
+  /* Own-box origin so the hover lift (no-preference block below) scales the
+   * disc around its centre, never the SVG viewport. */
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.studium-point__ring {
+  fill: none;
+  stroke: var(--studium-teal);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  opacity: 0;
+  pointer-events: none;
+}
+.studium-point:focus-visible .studium-point__ring {
+  opacity: 1;
+  stroke-width: 3;
+}
+
+/* ---------- compact density variant (Math Lab grid etc.) ---------- */
+
+/* Additive density modifier: tighter padding/type/spacing only. Targets
+ * stay >= 44px and the canvas keeps its readable size — the binding §5
+ * minimums are not density-scaled. */
+.studium-widget--compact {
+  padding: 12px;
+  border-radius: 12px;
+}
+.studium-widget--compact .studium-widget__title {
+  font-size: 17px;
+}
+.studium-widget--compact .studium-widget__phase {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.studium-widget--compact .studium-widget__prompt {
+  font-size: 15px;
+}
+.studium-widget--compact .studium-widget__explore,
+.studium-widget--compact .studium-widget__canvas {
+  margin-top: 10px;
+}
+.studium-widget--compact .studium-control-row {
+  margin-top: 10px;
+}
+.studium-widget--compact .studium-widget__feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+}
+.studium-widget--compact .studium-widget__actions {
+  margin-top: 12px;
+}
+
+/* ---------- small screens: stack control rows ---------- */
+
+@media (max-width: 480px) {
+  .studium-widget {
+    padding: 16px;
+  }
+  .studium-widget--compact {
+    padding: 12px;
+  }
+  .studium-control-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .studium-slider-row {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  .studium-widget__options {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studium-widget__option {
+    width: 100%;
+  }
+  .studium-widget__entry-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studium-widget__entry-row .studium-widget__btn,
+  .studium-widget__actions .studium-widget__btn {
+    width: 100%;
+  }
+  .studium-widget__header {
+    flex-direction: column;
+  }
+}
+
+/* ---------- small screens: readable canvas minimum (scroll, don't shrink) ---------- */
+
+/* Under 560px a wide-viewBox canvas (PythagorasLab is 560 units) would
+ * shrink to ~5px labels inside a ~328px card. Instead the SVG keeps a
+ * 460px readable minimum (≈9px+ effective labels) and the card scrolls
+ * horizontally INSIDE itself: .studium-widget__explore-inner is the
+ * scroll container for the bare canvases every widget renders, and the
+ * optional .studium-widget__canvas wrapper (nearer still) scrolls on
+ * its own when a widget uses one. min-width: 0 lets Math Lab grid /
+ * Lesson parents shrink the card to its track instead of blowing out
+ * to the canvas min-content — the page itself never h-scrolls. */
+@media (max-width: 560px) {
+  .studium-widget {
+    min-width: 0;
+  }
+  .studium-widget__explore-inner {
+    overflow-x: auto;
+  }
+  .studium-widget__canvas {
+    overflow-x: auto;
+    min-width: 0;
+  }
+  .studium-canvas {
+    min-width: 460px;
+  }
+}
+
+/* ---------- motion (subtle, comprehension-only) ---------- */
+
+/* Every new transition/animation lives behind no-preference, so reduced-
+ * motion users never receive them; the reduce block below additionally
+ * kills transitions/animations on widget elements as a backstop. Value
+ * changes themselves are never eased (§5). */
+@media (prefers-reduced-motion: no-preference) {
+  .studium-stepper__btn {
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .studium-drag-handle {
+    transition: border-color 120ms ease-out;
+  }
+  .studium-drag-handle::before {
+    transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .studium-slider-row__input::-webkit-slider-thumb {
+    transition: background-color 120ms ease-out;
+  }
+  .studium-slider-row__input::-moz-range-thumb {
+    transition: background-color 120ms ease-out;
+  }
+  .studium-point__body {
+    transition: transform 120ms ease-out;
+  }
+  .studium-point:hover .studium-point__body {
+    transform: scale(1.08);
+  }
+  .studium-widget__feedback {
+    animation: studium-feedback-in 160ms ease-out;
+  }
+  @keyframes studium-feedback-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .studium-widget *,
+  .studium-widget *::before,
+  .studium-widget *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

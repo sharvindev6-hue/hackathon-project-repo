@@ -1,0 +1,25 @@
+# Cloudflare Pages security headers for the repo-root deployment
+# (TeachLoop at /, PathQuest under /quest/).
+# Mirrors cloudflare/security-worker/src/index.js (CSP_BY_APP) — keep the
+# two in sync. The /quest/* block after /* gives PathQuest its stricter
+# connect-src (no fetch, no speech recognition). Studium/Falsify ship
+# from their own Pages projects with their own _headers files.
+# Note: the Worker sets microphone=(self) for TeachLoop; in a Worker-less
+# Pages deploy voice recognition needs the browser's own mic permission,
+# which Permissions-Policy microphone=() here would block — so this file
+# uses microphone=(self), right for TeachLoop. PathQuest also gets
+# (self) in this combined-root deploy; it never requests the microphone,
+# and the Worker-fronted deploy restores microphone=() for /quest.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https://www.google.com; frame-src 'none'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; media-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=(), midi=(), display-capture=(), interest-cohort=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-origin
+
+/quest/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'none'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; media-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests

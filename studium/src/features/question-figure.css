@@ -1,0 +1,69 @@
+/* QuestionFigure — compact question-linked SVG (Practice v2). */
+.qf-card {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 14px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--border, #e4ded2);
+  background: var(--surface, #ffffff);
+}
+.qf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.qf-caption {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2, #5b6561);
+}
+.qf-grid {
+  stroke: var(--border, #e4ded2);
+  stroke-width: 1;
+}
+.qf-axis {
+  stroke: var(--border-strong, #9a8f79);
+  stroke-width: 1.5;
+}
+.qf-line {
+  stroke: var(--primary, #0e6b5e);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.qf-point {
+  fill: var(--primary, #0e6b5e);
+}
+.qf-point--amber {
+  fill: var(--accent, #e8a33d);
+  stroke: var(--ink, #1c2321);
+  stroke-width: 1;
+}
+.qf-annotate path {
+  stroke: var(--accent, #e8a33d);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+.qf-annotate text,
+.qf-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  fill: var(--ink-2, #5b6561);
+}
+.qf-label--strong {
+  fill: var(--primary, #0e6b5e);
+  font-weight: 700;
+}
+.qf-tick {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 9.5px;
+  fill: var(--ink-2, #5b6561);
+}
+.qf-bar-bg {
+  fill: var(--surface-2, #f2eee5);
+  stroke: var(--border-strong, #9a8f79);
+  stroke-width: 1;
+}
+.qf-bar-fill {
+  fill: var(--primary, #0e6b5e);
+}

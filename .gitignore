@@ -1,0 +1,19 @@
+# Dependencies and build output (each app also has its own .gitignore)
+node_modules/
+dist/
+dist-ssr/
+
+# Secrets — never commit these. Local secrets go in .dev.vars (gitignored
+# by wrangler too); production secrets use `wrangler secret put`.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare Wrangler local state
+.wrangler/
+
+# Misc
+.DS_Store
+*.log

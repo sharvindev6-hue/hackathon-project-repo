@@ -1,0 +1,136 @@
+/*
+ * QuestionVisual panel styles (EVERY-QUESTION contract C1).
+ * Imported by QuestionVisual.tsx only; classes are `qv-` prefixed so the
+ * panel can sit inside the Quiz sheet (study-tools.css) without collisions.
+ *
+ * Brand tokens mirror src/styles.css (--ink / --primary / --accent /
+ * --border / --success …) with the same hex fallbacks widgets.css uses, so
+ * the panel stays Studium-calm if a token is renamed upstream. Flat by
+ * design: no gradients, no heavy shadows — borders and tint do the work.
+ * The embedded widget renders its own `.studium-widget` card inside the
+ * panel body, exactly as it does inside Lesson's Explore card.
+ */
+
+.qv-panel {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #1c2321);
+  border: 1px solid var(--border, #e4ded2);
+  border-radius: var(--radius-card, 16px);
+  padding: 8px 12px;
+  font-family: inherit;
+  line-height: 1.55;
+}
+.qv-panel *,
+.qv-panel *::before,
+.qv-panel *::after {
+  box-sizing: border-box;
+}
+
+/* Visible keyboard focus on every panel control (44px targets below). */
+.qv-panel :focus-visible {
+  outline: 2px solid var(--primary, #0e6b5e);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- header: toggle + explored badge ---------- */
+
+.qv-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.qv-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, #9a8f79);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #1c2321);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.qv-toggle:hover:not(:disabled) {
+  background: var(--primary-tint, #e3f0ed);
+  border-color: var(--primary, #0e6b5e);
+}
+.qv-toggle__chevron {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--primary, #0e6b5e);
+}
+.qv-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--success, #14713e);
+  background: var(--success-bg, #e7f6ec);
+  color: var(--success, #14713e);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- expanded body ---------- */
+
+.qv-panel__body {
+  margin-top: 12px;
+}
+.qv-panel__hint {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink-2, #5b6561);
+}
+
+/* ---------- small screens: toggle takes the row ---------- */
+
+@media (max-width: 480px) {
+  .qv-toggle {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- motion (subtle, comprehension-only) ---------- */
+
+/* Every transition/animation lives behind no-preference, so reduced-motion
+ * users never receive them; the reduce block below additionally kills
+ * transitions/animations on panel elements as a backstop. */
+@media (prefers-reduced-motion: no-preference) {
+  .qv-toggle {
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .qv-badge {
+    animation: qv-badge-in 160ms ease-out;
+  }
+  @keyframes qv-badge-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .qv-panel *,
+  .qv-panel *::before,
+  .qv-panel *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

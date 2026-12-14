@@ -1,0 +1,4 @@
+# Cloudflare Pages SPA fallback (replaces the old vercel.json rewrite).
+# Asset requests still resolve to real files first; unknown paths serve
+# the app shell so client-side routing works on refresh/deep links.
+/*  /index.html  200

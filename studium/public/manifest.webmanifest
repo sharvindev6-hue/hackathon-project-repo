@@ -1,0 +1,24 @@
+{
+  "name": "Studium",
+  "short_name": "Studium",
+  "description": "Study calmly. Remember deeply. Ontario Grades 7-12 lessons, quizzes and spaced repetition — offline-first.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#FBFAF7",
+  "theme_color": "#0E6B5E",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

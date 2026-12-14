@@ -1,0 +1,234 @@
+/* Studium Math Lab — free-explore widget gallery.
+   Namespace: ml- prefixed. Palette: calm paper/teal/amber from the app
+   tokens in src/styles.css (consumed, never redefined); flat borders and
+   tints only — no gradients, no heavy shadows. */
+
+.ml-root {
+  color: var(--ink, #1c2321);
+}
+
+.ml-root :focus-visible {
+  outline: 2px solid var(--primary, #0e6b5e);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.ml-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ml-header-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.ml-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ml-eyebrow svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.ml-title {
+  margin-top: 6px;
+}
+
+.ml-promise {
+  margin-top: 8px;
+}
+
+.ml-note {
+  margin-top: 6px;
+  max-width: 62ch;
+}
+
+/* Same chip as the Math Path header (mp-grade-chip), kept local so this
+   view does not depend on math-pathway.css being loaded. */
+.ml-grade-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary, #0e6b5e) 45%, transparent);
+  background: color-mix(in srgb, var(--primary, #0e6b5e) 10%, var(--bg, #fbfaf7));
+  color: var(--primary, #0e6b5e);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- Category jump chips ---------- */
+
+.ml-jump {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ml-jump-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2, #5b6561);
+  margin-right: 2px;
+}
+
+.ml-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, #9a8f79);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #1c2321);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ml-jump-chip:hover {
+  background: var(--primary-tint, #e3f0ed);
+  border-color: var(--primary, #0e6b5e);
+  color: var(--primary-hover, #0a554b);
+}
+
+/* ---------- Category sections + card grid ---------- */
+
+.ml-section {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border, #e4ded2);
+  /* Anchor jumps land below the app topbar instead of under it. */
+  scroll-margin-top: 88px;
+}
+
+.ml-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.ml-section-title {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink, #1c2321);
+}
+
+.ml-section-blurb {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2, #5b6561);
+}
+
+/* 1 column on mobile, 2 columns from 900px up. minmax(0, …) keeps wide
+   widget content (SVG viewBoxes, range rows) from forcing the grid —
+   and the page — wider than the viewport. */
+.ml-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .ml-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Playground cards ---------- */
+
+/* The card is the single framed surface (shell-matching border/radius);
+   the widget inside renders borderless and compact-density via the
+   descendant rules below, because widgets accept no className prop —
+   editing them is out of MathLab's ownership. */
+.ml-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--border, #e4ded2);
+  border-radius: var(--radius-card, 16px);
+  background: var(--surface, #ffffff);
+}
+
+.ml-card-head {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border, #e4ded2);
+}
+
+.ml-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink, #1c2321);
+}
+
+.ml-card-blurb {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2, #5b6561);
+}
+
+/* Compact-density equivalent of .studium-widget--compact (widgets.css),
+   scoped to the gallery: the card padding above replaces the widget's
+   own, so the shell chrome itself goes flat and tighter. Touch targets
+   and canvas sizes are untouched — density never scales §5 minimums. */
+.ml-card .studium-widget {
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.ml-card .studium-widget__title {
+  font-size: 18px;
+}
+
+.ml-card .studium-widget__phase {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.ml-card .studium-widget__explore,
+.ml-card .studium-widget__canvas {
+  margin-top: 12px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  .ml-card {
+    padding: 14px;
+  }
+
+  .ml-section {
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+}

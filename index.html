@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeachLoop — Learn it by teaching it | Ryze Hacks 2026</title>
+<meta name="description" content="TeachLoop flips tutoring: you teach Nova, an AI study companion that listens by voice or text, maps the key ideas you've covered, and gently questions your gaps. Built for AI in Education, Accessible Education, and Student Wellbeing.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#" id="logoHome" aria-label="TeachLoop home">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#E4572E"/>
+        <path d="M18 26a14 14 0 0 1 22-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M41 14v7h-7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M46 38a14 14 0 0 1-22 6" fill="none" stroke="#FBEED3" stroke-width="5" stroke-linecap="round"/>
+        <path d="M23 50v-7h7" fill="none" stroke="#FBEED3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="4" fill="#fff"/>
+      </svg>
+      <span>
+        <span class="logo-name">TeachLoop</span>
+        <span class="logo-tag">Learn it by teaching it</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-btn" id="navHome" type="button">Home</button>
+      <button class="nav-btn" id="navReturns" type="button">Nova's memory<span class="badge" id="returnsBadge" hidden>0</span></button>
+      <button class="nav-btn" id="navStart" type="button">Start teaching</button>
+    </nav>
+  </div>
+</header>
+
+<div class="accessbar" aria-label="Accessibility and comfort settings">
+  <div class="wrap accessbar-in" id="accessBar">
+    <span class="ab-label">Access &amp; comfort</span>
+    <button type="button" class="toggle-chip" data-setting="dyslexia" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Dyslexia-friendly spacing</button>
+    <button type="button" class="toggle-chip" data-setting="contrast" aria-pressed="false"><span class="dot" aria-hidden="true"></span>High contrast</button>
+    <button type="button" class="toggle-chip" data-setting="large" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Larger text</button>
+    <button type="button" class="toggle-chip" data-setting="calm" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Calm motion</button>
+    <button type="button" class="toggle-chip" data-setting="voice" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Nova reads aloud</button>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ================= HOME ================= -->
+  <div id="view-home">
+    <section class="hero wrap" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">★ Ryze Hacks 2026 · Ideas into Impact</span>
+          <h1 id="heroTitle">Don't reread it.<br><em>Teach it.</em></h1>
+          <p class="hero-sub">
+            TeachLoop flips the tutor on its head. Meet <strong>Nova</strong> — a curious study
+            companion who knows <em>nothing</em> yet. You teach Nova your topic by voice or typing,
+            Nova maps which key ideas you've actually explained, asks about the gaps, and gently
+            challenges the stuff you almost-but-not-quite got right.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" id="heroStartBtn" type="button">Start teaching Nova →</button>
+            <a class="btn btn-ghost" href="#your-material">Use my own notes</a>
+          </div>
+          <p class="hero-micro">🌱 First time here? One sentence is enough to start — Nova guides you from there. No grades, no timer pressure, and you can pause anytime; your progress saves itself.</p>
+          <div class="hero-points" aria-label="Key facts">
+            <span>✓ No signup, no API key</span>
+            <span>✓ Voice or type — your choice</span>
+            <span>✓ Works offline after loading</span>
+            <span>✓ Built for every learner</span>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="nova-stage state-idle" id="heroNovaStage">
+            <div class="nova-wrap" id="heroNovaMount" aria-hidden="true"></div>
+            <div class="nova-says" id="heroNovaText" aria-live="polite">
+              <strong>Nova:</strong> "Hi! I know absolutely nothing about photosynthesis yet.
+              Teach me — and don't worry, I'll tell you exactly which bits I'm still missing."
+            </div>
+            <div class="hero-stat-row">
+              <div class="hero-stat"><b id="statCoverage">0%</b><small>ideas Nova can explain back</small></div>
+              <div class="hero-stat"><b id="statGaps">5</b><small>gaps Nova asks about</small></div>
+              <div class="hero-stat"><b>2 min</b><small>to re-teach a gap tomorrow</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="howTitle">
+      <div class="section-head">
+        <h2 id="howTitle">How TeachLoop works</h2>
+        <p>Three moves, one loop. Explaining is the study technique — the detective work is done for you.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">1</span>
+          <h3>Teach Nova</h3>
+          <p>Pick a topic — or paste your own notes. Talk or type what you know, the way you'd explain it to a friend who's stuck.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">2</span>
+          <h3>Nova fills the gaps</h3>
+          <p>As you teach, Nova's brain map fills with the key ideas you've covered — and Nova asks follow-up questions about the ones you skipped or muddled.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">3</span>
+          <h3>See your Teach Score</h3>
+          <p>Coverage, clarity and connection scores — with the exact ideas to re-teach. Nova "forgets" overnight, so a 2-minute re-teach tomorrow locks it in.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="topicsTitle" id="topicsSection">
+      <div class="section-head">
+        <h2 id="topicsTitle">Pick something to teach</h2>
+        <p>Five ready-made topics with hand-built key ideas and classic misconceptions Nova listens for. Not sure where to start? Pick whichever sounds friendliest — every topic gives you starter sentences when you want them.</p>
+      </div>
+      <div class="topics" id="topicsGrid"></div>
+    </section>
+
+    <section class="section wrap" id="your-material" aria-labelledby="pasteTitle">
+      <div class="paste-card">
+        <div>
+          <h2 id="pasteTitle">Got your own material?</h2>
+          <p>
+            Paste any notes, a textbook paragraph, or homework text. TeachLoop's on-device engine
+            finds the key ideas by itself, builds Nova's brain map from <em>your</em> material, and
+            lets you teach it straight away — no account, nothing uploaded anywhere.
+          </p>
+          <p class="paste-note">Example: try pasting a paragraph about the French Revolution, electricity, or your last science lesson — then teach it back to Nova. Messy notes are welcome; Nova just needs a paragraph or two.</p>
+        </div>
+        <div>
+          <label for="customText" style="font-weight:800;display:block;margin-bottom:.5rem">Your study material</label>
+          <textarea id="customText" maxlength="20000" placeholder="Paste your notes here… (a paragraph or two works best)"></textarea>
+          <div class="paste-actions">
+            <button class="btn btn-primary" id="customStartBtn" type="button">Extract ideas &amp; teach Nova</button>
+            <button class="btn btn-ghost" id="customSampleBtn" type="button" style="color:#fff;border-color:#8A765E">Use a sample paragraph</button>
+          </div>
+          <p class="paste-note" id="customError" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="whyTitle">
+      <div class="section-head">
+        <h2 id="whyTitle">Why teach-back?</h2>
+        <p>Most students reread and highlight. It feels like studying — and mostly isn't. Explaining forces the gaps into the open.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true">🧠</span>
+          <h3>Retrieval beats rereading</h3>
+          <p>Practice testing and distributed practice are rated the highest-utility study techniques in Dunlosky et&nbsp;al. (2013) — and teach-back is both at once.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true">🌍</span>
+          <h3>Built for every learner</h3>
+          <p>Voice-first teaching for dyslexic students, read-aloud with sentence highlighting, plain-language mode, high contrast and calm-motion options — on the first screen, not buried in settings.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true">🍃</span>
+          <h3>Gentle, never shaming</h3>
+          <p>No red crosses, no broken streaks. Nova says "I'm still missing…" — and a tiny energy check-in sets the session length, with a breathing break when you need one.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="returnsSection" aria-labelledby="returnsTitle">
+      <div class="section-head">
+        <h2 id="returnsTitle">Nova's memory</h2>
+        <p>Things you've taught Nova. Re-teaching a gap tomorrow is when it sticks.</p>
+      </div>
+      <div id="returnsList" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- ================= TEACH ================= -->
+  <div id="view-teach" hidden>
+    <div class="wrap">
+      <div class="teach-grid">
+        <aside class="panel" aria-labelledby="brainTitle">
+          <h3 id="brainTitle">Nova's brain map</h3>
+          <p class="panel-sub">Ideas Nova can explain back because <em>you</em> taught them.</p>
+          <div class="brain-progress">
+            <span class="brain-count" id="brainCount">0 of 0 ideas</span>
+            <p class="brain-note" id="brainNote" aria-live="polite">Every teacher starts at zero 🌱 One idea is a brilliant start.</p>
+            <div class="brain-bar" role="progressbar" aria-label="Teaching coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="brainBarWrap">
+              <div class="brain-fill" id="brainFill"></div>
+            </div>
+          </div>
+          <ul class="brain-list" id="brainList"></ul>
+
+          <h3 style="margin-top:1.5rem">Your source material</h3>
+          <p class="panel-sub">Peek anytime — then close it and teach from memory.</p>
+          <div class="source-tools">
+            <button type="button" class="btn btn-ghost btn-sm" id="sourceToggleBtn">Show / hide text</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="plainToggleBtn" aria-pressed="false">Plain language</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="listenBtn">🔊 Listen</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="stopListenBtn" hidden>Stop</button>
+          </div>
+          <div class="source-text" id="sourceText" hidden tabindex="0" aria-label="Source material"></div>
+          <dl class="glossary" id="glossaryList" hidden></dl>
+        </aside>
+
+        <div class="teach-main">
+          <div class="teach-head">
+            <div class="nova-mini state-idle" id="teachNovaMount" aria-hidden="true"></div>
+            <div>
+              <h2 id="teachTopicTitle">Teach Nova</h2>
+              <div class="topic-line" id="teachTopicLine">—</div>
+            </div>
+            <div class="chip-row">
+              <span class="meta-chip" id="timerChip" aria-label="Session timer">⏱ 0:00</span>
+              <span class="meta-chip" id="goalChip">Goal: 6 min</span>
+              <button type="button" class="meta-chip breather-chip" id="breatherBtn" title="Take a 30-second breather — Nova will wait">🌿 Breather</button>
+            </div>
+          </div>
+
+          <div class="panel" id="energyPanel" aria-label="Energy check-in">
+            <div class="energy-row" role="group" aria-label="How is your energy right now?">
+              <span class="energy-label">First — how's your energy?</span>
+              <button type="button" class="energy-btn" data-energy="drained" aria-pressed="false">🌧 Drained · gentle 3 min</button>
+              <button type="button" class="energy-btn" data-energy="okay" aria-pressed="false">🙂 Okay · 6 min</button>
+              <button type="button" class="energy-btn" data-energy="energised" aria-pressed="false">⚡ Energised · stretch round</button>
+            </div>
+            <p style="margin:.6rem 0 0;color:var(--muted);font-size:.92rem" id="energyNote">Nova adapts the session to you. There's no wrong answer — this is never tested, and you can pause anytime.</p>
+          </div>
+
+          <div class="panel chat-panel">
+            <div class="chat-scroll" id="chatScroll" role="log" aria-live="polite" aria-label="Conversation with Nova"></div>
+            <div class="composer">
+              <div class="starter-row" aria-label="Friendly ways to start">
+                <span class="starter-label">Blank page? Start tiny:</span>
+                <button type="button" class="starter-chip" id="starterBtn">✏️ Starter sentence</button>
+                <button type="button" class="starter-chip" id="exampleBtn">👀 Example way to say it</button>
+                <button type="button" class="starter-chip" id="wordBankBtn">🧩 Words that might help</button>
+              </div>
+              <div class="composer-row">
+                <button type="button" class="icon-btn" id="micBtn" aria-label="Teach by voice" title="Teach by voice" hidden>🎙</button>
+                <label class="skip-link" for="teachInput">Teach Nova</label>
+                <textarea id="teachInput" rows="2" maxlength="10000" placeholder="Teach Nova… explain it like Nova has never heard of it before." aria-label="Teach Nova your topic"></textarea>
+                <button type="button" class="icon-btn" id="sendBtn" aria-label="Send to Nova" title="Send to Nova">➤</button>
+              </div>
+              <div class="composer-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="sendBtn2">Teach Nova</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="hintBtn">💡 I'm stuck — give me a hint</button>
+                <button type="button" class="btn btn-dark btn-sm" id="finishBtn">Show me what I taught + what's next 🎉</button>
+                <a class="btn btn-ghost btn-sm" href="#" id="leaveBtn">Pause &amp; save</a>
+              </div>
+              <p class="composer-hint">One sentence counts 🌱 Perfect spelling doesn't matter — Nova listens for ideas. Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send.<span id="voiceFallbackNote"></span></p>
+              <div class="live-coverage" id="liveCoverage" hidden aria-live="polite"></div>
+            </div>
+          </div>
+
+          <section class="panel report" id="reportPanel" hidden aria-labelledby="reportTitle" tabindex="-1">
+            <h2 id="reportTitle" style="font-size:1.7rem">Look what you taught! 🎉</h2>
+            <p style="color:var(--ink-soft);margin-top:.4rem" id="reportSummary"></p>
+            <div class="effort-card" id="effortCard">
+              <h3>First — what you did 💪</h3>
+              <ul class="effort-list" id="effortList"></ul>
+            </div>
+            <p class="report-scores-intro">And here is your Teach Score — information to guide you, never a grade:</p>
+            <div class="report-scores">
+              <div class="score-card teal">
+                <div class="score-num" id="scoreCoverage">0%</div>
+                <div class="score-label">Coverage</div>
+                <div class="score-note" id="scoreCoverageNote">ideas taught</div>
+                <div class="score-bar"><i id="barCoverage"></i></div>
+              </div>
+              <div class="score-card">
+                <div class="score-num" id="scoreClarity">0</div>
+                <div class="score-label">Clarity</div>
+                <div class="score-note" id="scoreClarityNote">how clearly you explained</div>
+                <div class="score-bar"><i id="barClarity"></i></div>
+              </div>
+              <div class="score-card amber">
+                <div class="score-num" id="scoreConnection">0</div>
+                <div class="score-label">Connection</div>
+                <div class="score-note" id="scoreConnectionNote">links like "because" &amp; "so"</div>
+                <div class="score-bar"><i id="barConnection"></i></div>
+              </div>
+            </div>
+            <div id="reportGapsWrap">
+              <h3>Your next tiny steps 🌱</h3>
+              <p style="color:var(--muted);font-size:.93rem;margin:.3rem 0 0">No rush and no penalty — re-teaching just one of these tomorrow for 2 minutes is exactly how it sticks.</p>
+              <ul class="gap-list" id="reportGaps"></ul>
+            </div>
+            <div class="confused-note" id="reportConfused" hidden></div>
+            <div style="margin-top:1.2rem">
+              <label for="reflectInput" style="font-weight:800;display:block;margin-bottom:.4rem">One tiny thing to re-teach tomorrow <span style="color:var(--muted);font-weight:400">(optional)</span>:</label>
+              <textarea id="reflectInput" placeholder="e.g. Why 1/4 is smaller than 1/2 — I keep mixing it up."></textarea>
+              <button type="button" class="btn btn-ghost btn-sm" id="reflectSuggestBtn" style="margin-top:.5rem">Use my first next step for me</button>
+            </div>
+            <div class="report-actions">
+              <button type="button" class="btn btn-primary" id="retryGapsBtn">Teach my next steps →</button>
+              <button type="button" class="btn btn-ghost" id="reportHomeBtn">Back home</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Breathing modal -->
+<div class="modal-back" id="breathModal" hidden role="dialog" aria-modal="true" aria-labelledby="breathTitle">
+  <div class="modal">
+    <h3 id="breathTitle">Time for a tiny reset 🌿</h3>
+    <p style="color:var(--ink-soft);margin-top:.4rem">You've been at it a while. Breathe with the circle — Nova will wait right here.</p>
+    <div class="breath-circle" id="breathCircle">Breathe in</div>
+    <p id="breathCount" style="font-weight:700;color:var(--muted)">Breath 1 of 3</p>
+    <button type="button" class="btn btn-dark" id="breathDoneBtn">I'm ready — back to teaching</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>TeachLoop</h4>
+      <p>Built for <strong>Ryze Hacks 2026: Ideas into Impact</strong>. Blending all three themes — AI in Education, Accessible Education, and Student Wellbeing &amp; Productivity — in one loop: you teach, Nova learns, gaps surface gently.</p>
+    </div>
+    <div>
+      <h4>How it's built</h4>
+      <ul>
+        <li>Vanilla HTML/CSS/JS — no build step, no backend</li>
+        <li>On-device TeachBack engine (idea coverage + clarity analysis)</li>
+        <li>Web Speech API for voice teaching &amp; read-aloud</li>
+        <li>localStorage for Nova's memory — nothing leaves your browser</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Accessibility commitments</h4>
+      <ul>
+        <li>Voice teaching works in Chrome/Edge; typing works everywhere, offline</li>
+        <li>Atkinson Hyperlegible typeface &amp; dyslexia spacing mode</li>
+        <li>Read-aloud with sentence highlighting, plain-language mode</li>
+        <li>High contrast, large text, calm-motion, keyboard operable</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
