@@ -1,18 +1,15 @@
-# Studium — EVERY-QUESTION program (Lead Manager: CEO orchestrator)
+# Studium — every-question visuals and personal plan
 
 **Program goal:** interactive, visual learning for **every** mathematics question,
-with a truly **personalised** study plan/course per student — built by a hired
-subagent team ("employees"), CEO-integrated per wave.
+with a truly **personalised** study plan/course per student.
 
-Baseline (verified by CEO before hiring): 67 math topics · 58 wired to 18
-interactive widgets in Lesson · 9 Static topics with NO Explore section
-(`VISUAL-MATH.md` §1/§211-215 specified static diagrams; never built) · Quiz is
-text-only (`features/Quiz.tsx`) · Planner ignores goal/confidence/days-per-week
-(`lib/plan.ts` legacy rhythm) · 370 tests green, tsc clean baseline expected.
+Current state: 74 maths topics mapped to widgets · every maths question shows
+its topic visual in Quiz · the planner honours goal, confidence and days-per-week
+(`src/lib/personal-plan.ts`) · 412 tests green, tsc clean.
 
-## Pinned contracts (no reinterpretation — deviations need CEO sign-off)
+## Contracts
 
-### C1. Question visuals (Aria Novak)
+### C1. Question visuals
 - NEW `src/lib/question-visual.ts`:
   `resolveQuestionVisual(q: Pick<Question,"topicId">): WidgetKey | null`
   = `widgetForTopic(q.topicId)` (import from `./widget-map`). No data authoring:
@@ -27,7 +24,7 @@ text-only (`features/Quiz.tsx`) · Planner ignores goal/confidence/days-per-week
 - `Quiz.tsx`: render `<QuestionVisual>` above the options/numeric input while
   playing (before answering). **`Placement.tsx` is NOT touched** — diagnostics
   stay uncontaminated.
-- Static component imports (Ben's file, pinned names):
+- Static component imports (pinned names):
   `CodeTraceDiagram, ModellingCycleDiagram, OrthographicViewsDiagram,
   DerivativeTreeDiagram, SamplingDiagram` from `./widgets/StaticDiagrams`,
   each `({ onComplete, topicId }: { onComplete?: () => void; topicId?: string })`.
@@ -36,7 +33,7 @@ text-only (`features/Quiz.tsx`) · Planner ignores goal/confidence/days-per-week
   whose topic is mathematics resolves non-null after Ben lands (assert against
   `WIDGET_TOPICS` keys ∪ static-9).
 
-### C2. The missing 9 visuals (Ben Osei) — honest visuals, not fake drag
+### C2. The missing 9 visuals — honest visuals, not fake drag
 New `WidgetKey`s (extend union in `widget-map.ts`):
 `static-code-trace` · `static-modelling-cycle` · `static-views` ·
 `static-derivative-tree` · `static-sampling`
@@ -61,7 +58,7 @@ dragging a graph where syntax/process/judgment is the objective.
 All visuals keyboard-operable, `prefers-reduced-motion` respected, ≥44px targets,
 aria labels on interactive controls, SVG `role="img"` + `<title>` where static.
 
-### C3. Personal plan engine (Cleo Martins) — pure lib, NEW files only
+### C3. Personal plan engine — pure lib
 NEW `src/lib/personal-plan.ts` (+ `personal-plan.test.ts`). Do NOT modify
 `plan.ts` (legacy `buildStudyPlan` + its tests must stay green untouched).
 ```ts
@@ -108,7 +105,7 @@ Binding rules (each needs a test):
    (goal, days/week, weak-topic matches, confidence splits, taper). Empty plan
    (no topics) → `{ blocks: [], notes: [..saying why..] }`, never throws.
 
-### C4. Planner UI + course builder (Dario Fontana)
+### C4. Planner UI + course builder
 - `Planner.tsx` becomes course-first & personal: exact-course multi-select for
   the chosen grade (`coursesForGrade` from `lib/personalization`), goal select
   (`STUDY_GOALS`), study-days/week (1–7), minutes/day, target date, per-subject
@@ -124,20 +121,7 @@ Binding rules (each needs a test):
   (imported by Planner); reuse existing classes where possible.
 - `personalization.ts`: additive exports only, if needed.
 
-## File ownership (single-area; violations = rejected at integration)
-
-| Employee | Owns (only these) |
-|---|---|
-| Aria Novak — Visual Question Engineer | `src/lib/question-visual.ts`(+test), `src/features/QuestionVisual.tsx`, `src/features/question-visual.css`, `src/features/Quiz.tsx` |
-| Ben Osei — Static Visuals Engineer | `src/features/widgets/StaticDiagrams.tsx`, `src/features/widgets/static-diagrams.css`, `src/lib/widget-map.ts`, `src/lib/widget-map.test.ts`, `src/features/Lesson.tsx` |
-| Cleo Martins — Personal Plan Engineer | `src/lib/personal-plan.ts`, `src/lib/personal-plan.test.ts` |
-| Dario Fontana — Planner/Course UX Engineer | `src/features/Planner.tsx`, `src/features/planner-personal.css`, `src/store.ts` (additive action only), `src/lib/personalization.ts` (additive only) |
-| CEO (me) | this doc, `TEAM.md`, integration, counts/docs, final QA |
-
-Wave 2 (after CEO integration): QA hire — coverage gate test (every math
-question → visual; every math topic → Explore), a11y pass, browser QA.
-
-## Ship gate (CEO, per wave)
+## Ship gate
 `npm test` green · `npx tsc -b --noEmit` (via `npm run build`) clean ·
 production build · live browser QA (quiz visual renders + doesn't answer;
 a static topic lesson shows its diagram; planner generates a personal plan

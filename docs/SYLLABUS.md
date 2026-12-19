@@ -34,8 +34,8 @@ used as the reference track, with college/university pathways following the same
   to 180 days to a target (exam) date.
 - **Onboarding/grades** — choosing an Ontario grade seeds that grade's flashcards and builds the
   first 7-day plan. Changing grade in Settings adds the new grade's cards (existing progress kept).
-- **Tutor & quiz** — 231 topics are searchable by the offline tutor; every topic has teaching
-  content (definition, ELI5, steps, worked example) and 3 graded quiz questions.
+- **Tutor & quiz** — 231 topics are searchable by the built-in tutor; every topic has teaching
+  content (definition, ELI5, steps, worked example) and 3–5 graded quiz questions.
 
 ## Notes on sources
 

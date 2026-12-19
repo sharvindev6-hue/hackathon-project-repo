@@ -131,6 +131,6 @@ Then: finish the 30-second onboarding → **Placement** → **Start first lesson
 ## Built in 24 hours
 
 Vite + React + TypeScript + Zustand, local-first persistence, and a curriculum library assembled
-in `src/data/curriculum.ts` from 24 starter topics mapped into Ontario grades plus 160 authored
-syllabus entries (144 core + 16 Grade 11–12 pathway electives), each with 3 questions and 2
-flashcards. See `README.md` for architecture and `docs/SYLLABUS.md` for the course map.
+in `src/data/curriculum.ts` from 24 starter topics mapped into Ontario grades plus 207 authored
+syllabus entries across the junior, senior, pathway and dedicated maths files, each with 2
+flashcards and 3–5 quiz questions. See `README.md` for architecture and `docs/SYLLABUS.md` for the course map.

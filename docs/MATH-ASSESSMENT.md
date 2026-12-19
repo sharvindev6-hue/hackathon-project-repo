@@ -527,7 +527,7 @@ Notes: (i) `MathPathway.tsx` labels MCF3M with fallback name "Financial Mathemat
 authoring MCF3M topics, the displayed course name comes from your `course` string, so use the
 current Ontario course title there and confirm the label at build time. Course-code discrepancy
 to reconcile at build time: the routed node in current `MathPathway.tsx` is coded MFM2D, while
-the pathway research blueprint (MATH-RESEARCH.md via MATH-PATHWAY.md) corrects Grade 10 Applied
+the pathway research blueprint (MATH-RESEARCH.md) corrects Grade 10 Applied
 to **MFM2P** and flags missing MEL3E/MCT4C nodes. This spec's table follows the codes as routed
 in today's code so topics would light up current nodes; if the corrected codes are adopted,
 update the node specs and the `course` strings together — never one without the other, or
@@ -605,14 +605,12 @@ template with sample numbers in brackets; distractors must be documented misconc
   Target A breaks that assertion by design: update to the new invariant (5 per authored topic;
   6 only for Exam-uplift topics if Target B is adopted) in the same change that adds items.
   (`lib.test.ts` asserts *at least* 3 per topic and will keep passing.)
-- **Conflicting peer spec to reconcile (explicit flag):** the pathway build contract
-  (Aisha Bello, MATH-PATHWAY.md §3) specs the 31 *new* topics at exactly 3 questions/topic
-  (d1/d2/d3, ids `q-{topicId}-1/2/3`, at least 1 numeric), matching the current test invariant,
-  for authors June Park (G7-9) and Felix Moreau (G10-12). This assessment spec proposes 5/topic
-  (§6.1 mechanics: at 3/topic mastery needs a perfect 3/3 first pass; at 4/topic still 4/4).
-  **The CEO must pick one number before authors start** — the two specs cannot both be followed
-  for new topics. If 3/topic stands for Phase 2, Target A's 5/topic for existing topics still
-  applies in this spec and the test update above is scoped accordingly.
+- **Question counts per topic (resolved):** the pathway contract specs the new topics at
+  exactly 3 questions/topic (d1/d2/d3, ids `q-{topicId}-1/2/3`, at least 1 numeric), matching
+  the test invariant. This assessment proposed 5/topic (§6.1 mechanics: at 3/topic mastery
+  needs a perfect 3/3 first pass; at 4/topic still 4/4). Shipped decision: new pathway topics
+  carry 3 questions each; expanded catalogue topics carry 5. The test invariant above is
+  scoped accordingly.
 - `placement.test.ts`'s real-bank plan test (exact d2 Item A, exact d3 hard-path Item B for every
   grade) should keep passing at 2/2/1 — extend it to assert exact-band availability for **every**
   topic, not only the seeded sample, so future topics cannot silently force fallback difficulty.

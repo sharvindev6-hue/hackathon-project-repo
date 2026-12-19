@@ -3,7 +3,7 @@
 **Date:** 13 December 2026 · **Status:** Research + build specification. Companion to
 `CANADA-MATH-LESSON-PLANS.md` (the lesson plans) and `src/data/canada-math.ts` (former machine-readable
 registry). Ontario Grades 7–12 was researched separately and remains authoritative for Ontario
-(`MATH-RESEARCH.md`, `MATH-PATHWAY.md`, `MATH-ASSESSMENT.md`) — this dossier covers **all 13
+(`MATH-RESEARCH.md`, `MATH-ASSESSMENT.md`) — this dossier covers **all 13
 Canadian jurisdictions, Kindergarten–Grade 12**, and shows how they map onto one teachable spine.
 
 **Paraphrase rule (binding):** every curriculum expectation below is paraphrased in Studium's own

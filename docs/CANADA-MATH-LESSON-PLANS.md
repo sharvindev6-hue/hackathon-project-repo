@@ -523,7 +523,7 @@ The plan for **Grade N mathematics in every jurisdiction** is the Part A grade p
 | Pre-Calculus Mathematics 40S | 12 | `pc-14…21, pc-24…30` | University-bound |
 | AP Calculus AB 42S | 12 | `calc-01…22` | School-offered only ◐ |
 
-## C5. Ontario — full treatment in MATH-RESEARCH.md / MATH-PATHWAY.md ●
+## C5. Ontario — full treatment in MATH-RESEARCH.md ●
 
 | Course | Gr | Canonical lessons | Local notes |
 |---|---|---|---|

@@ -1,10 +1,10 @@
 # Studium — Visual Math: Interactive Widget Build Contract
 
-**Role:** Ines Duarte, Visualisation Designer (Employee #1, Studium Visual Math Program)
+**Role:** visual design for Studium's maths widgets
 **Status:** FINAL build contract for the widget engineers. No reinterpretation of §§2–3, 5 without designer sign-off.
 **Scope:** Turn the mathematics topics in `src/data/` into drag/slider/predict experiences inside `src/features/Lesson.tsx`. This document specifies design only — no widget code is authorised by it beyond the contracts below.
 
-**Source snapshot (verified by grep, do not recount differently):** every topic with `subjectId: "mathematics"` in `curriculum.ts` (4 legacy), `ontario-junior.ts` (12), `ontario-senior.ts` (12), `ontario-pathways.ts` (8), `math-junior.ts` (16), `math-senior.ts` (15) = **67 topics**. Grade/course per topic below are copied from the data; the 4 legacy topics carry no `grade`/`course` field in the data (Lesson shows the learner's grade instead) and are marked `Legacy`. Topic registry/order authority remains `MATH-PATHWAY.md` §1 — this document does not change ids, titles, grades, or prereqs.
+**Source snapshot (verified by grep, do not recount differently):** every topic with `subjectId: "mathematics"` in `curriculum.ts` (4 legacy), `ontario-junior.ts` (12), `ontario-senior.ts` (12), `ontario-pathways.ts` (8), `math-junior.ts` (16), `math-senior.ts` (15) = **67 topics**. Grade/course per topic below are copied from the data; the 4 legacy topics carry no `grade`/`course` field in the data (Lesson shows the learner's grade instead) and are marked `Legacy`. Topic registry/order authority is the data files — this document does not change ids, titles, grades, or prereqs. (The catalogue has since grown: 74 maths topics now carry widgets.)
 
 **Where widgets live in a lesson (binding placement):** a new *Explore it* section between **Worked example** and **Steps**, with a chip-nav entry (`#lesson-explore`) between *Example* and *Steps*. Flow: Idea → Worked example → **Explore it (widget)** → Steps → Try it (existing `topic.practice` reveal, unchanged) → Practice (existing quiz route, unchanged). The widget's internal CHECK (§3) is neither Try-it nor the quiz; do not wire it into either.
 
@@ -184,7 +184,7 @@ Mode note: linear / quadratic / exponential (`b` slider) / sinusoidal / polynomi
 
 ### clock/elapsed (0)
 
-No current topic. Do not build (§1 above). If a future time/duration topic lands, Marco owns it.
+No current topic. Do not build (§1 above). If a future time/duration topic lands, it belongs with the numbers widgets.
 
 ### integer-chips (1)
 
@@ -271,21 +271,21 @@ Phase state lives in the shell; widgets receive values and emit changes (§6). A
 
 ## 4. Spec cards — the 8 highest-value widgets
 
-**function-grapher (Lena).** The student drags two amber handles (or uses the paired m/c sliders) for `y = mx + c` — and, by configuration, `a/h/k` for quadratics, base `b` for exponentials. The line/parabola/curve, its equation in mono type, intercept/vertex markers, and a live `y` value at the marked `x` all update per frame. *Predict:* “Doubling `m` — what happens to y when x = 4: doubles, increases by 4, or stays?” *Check:* fresh equation `y = 3x − 2`; find y at x = 5. **Aha:** `m` and `c` are not letters to memorise but *actions on the graph* — steepness and height — so equation and picture become the same object read two ways.
+**function-grapher.** The student drags two amber handles (or uses the paired m/c sliders) for `y = mx + c` — and, by configuration, `a/h/k` for quadratics, base `b` for exponentials. The line/parabola/curve, its equation in mono type, intercept/vertex markers, and a live `y` value at the marked `x` all update per frame. *Predict:* “Doubling `m` — what happens to y when x = 4: doubles, increases by 4, or stays?” *Check:* fresh equation `y = 3x − 2`; find y at x = 5. **Aha:** `m` and `c` are not letters to memorise but *actions on the graph* — steepness and height — so equation and picture become the same object read two ways.
 
-**fraction-bars (Marco).** The student changes the partition count on the top bar (drag handle / stepper) and shades parts on both bars; the bottom bar shows the same quantity in eighths/tenths/etc., aligned edge-to-edge. Live readouts give both fractions and the shaded-length comparison. *Predict:* “Which is bigger, 3/4 or 5/8 — commit before you shade.” *Check:* shade 2/3 on a fresh bar and read it in sixths. **Aha:** the denominator is *piece size*, not “a bigger number underneath” — more pieces means each piece is smaller, which is exactly why 3/4 > 5/8 despite 8 > 4.
+**fraction-bars.** The student changes the partition count on the top bar (drag handle / stepper) and shades parts on both bars; the bottom bar shows the same quantity in eighths/tenths/etc., aligned edge-to-edge. Live readouts give both fractions and the shaded-length comparison. *Predict:* “Which is bigger, 3/4 or 5/8 — commit before you shade.” *Check:* shade 2/3 on a fresh bar and read it in sixths. **Aha:** the denominator is *piece size*, not “a bigger number underneath” — more pieces means each piece is smaller, which is exactly why 3/4 > 5/8 despite 8 > 4.
 
-**coordinate-plane (Kenji).** The student drags points (scatter mode), line endpoints (systems mode), or shape vertices (transformations mode); coordinates, line equations, the intersection point, or transformed vertices update live in mono type. *Predict:* “`y = 2x + 1` and `y = −x + 7` cross at x = 1, 2, or 4?” *Check:* drag the moved line's endpoint, then read the new intersection. **Aha:** a point is a *pair* of numbers and a solution to a system is literally the point the two lines share — algebra and geometry stop being separate subjects.
+**coordinate-plane.** The student drags points (scatter mode), line endpoints (systems mode), or shape vertices (transformations mode); coordinates, line equations, the intersection point, or transformed vertices update live in mono type. *Predict:* “`y = 2x + 1` and `y = −x + 7` cross at x = 1, 2, or 4?” *Check:* drag the moved line's endpoint, then read the new intersection. **Aha:** a point is a *pair* of numbers and a solution to a system is literally the point the two lines share — algebra and geometry stop being separate subjects.
 
-**pythagoras (Kenji).** The student drags the two leg endpoints of a right triangle (right angle locked, shown with the square marker); squares built on all three sides resize live and their areas label themselves `a²`, `b²`, `c²`. The hypotenuse readout animates area conservation, not just length. *Predict:* “Legs 6 and 8 — is the hypotenuse 14, 10, or 100?” (surfacing the add-the-legs and forget-to-root errors). *Check:* legs 5/12, hypotenuse 13, find the missing leg given hypotenuse 13 and leg 5. **Aha:** the theorem is a statement about *areas* — the two small squares exactly tile the big one — so `c = √(a²+b²)`, never `a+b`.
+**pythagoras.** The student drags the two leg endpoints of a right triangle (right angle locked, shown with the square marker); squares built on all three sides resize live and their areas label themselves `a²`, `b²`, `c²`. The hypotenuse readout animates area conservation, not just length. *Predict:* “Legs 6 and 8 — is the hypotenuse 14, 10, or 100?” (surfacing the add-the-legs and forget-to-root errors). *Check:* legs 5/12, hypotenuse 13, find the missing leg given hypotenuse 13 and leg 5. **Aha:** the theorem is a statement about *areas* — the two small squares exactly tile the big one — so `c = √(a²+b²)`, never `a+b`.
 
-**percent-bar (Marco).** The student drags the percent handle along a 0–100% bar drawn over a stated amount ($80 sweater, 50 students); the shaded teal segment, the amount it represents, and the remainder all read out live, with the multiplier (`× 0.75`) shown in mono. *Predict:* “25% off $80 — sale price $60, $20, or $100?” *Check:* “30% of 50” on a fresh amount. **Aha:** a percent is an *operator on an amount* — the bar makes “25%” a length of the $80 bar, killing the common error of reporting 25 or 20 as the answer.
+**percent-bar.** The student drags the percent handle along a 0–100% bar drawn over a stated amount ($80 sweater, 50 students); the shaded teal segment, the amount it represents, and the remainder all read out live, with the multiplier (`× 0.75`) shown in mono. *Predict:* “25% off $80 — sale price $60, $20, or $100?” *Check:* “30% of 50” on a fresh amount. **Aha:** a percent is an *operator on an amount* — the bar makes “25%” a length of the $80 bar, killing the common error of reporting 25 or 20 as the answer.
 
-**algebra-balance (Lena).** The student adds/removes x-tiles and unit-tiles from either pan (stepper buttons mirrored as tile clicks); tiles may only be added/removed in ways the shell animates identically on both pans when using the “do the same to both sides” controls, and the equation readout rewrites itself under every move (`3x + 5 = 20` → `3x = 15` → `x = 5`). *Predict:* “`x + 7 = 12` — x is 5, 19, or 12?” *Check:* solve `2x + 6 = 14` fresh. **Aha:** solving is *keeping the balance while simplifying* — the equation stays true at every step, which is why undoing operations works.
+**algebra-balance.** The student adds/removes x-tiles and unit-tiles from either pan (stepper buttons mirrored as tile clicks); tiles may only be added/removed in ways the shell animates identically on both pans when using the “do the same to both sides” controls, and the equation readout rewrites itself under every move (`3x + 5 = 20` → `3x = 15` → `x = 5`). *Predict:* “`x + 7 = 12` — x is 5, 19, or 12?” *Check:* solve `2x + 6 = 14` fresh. **Aha:** solving is *keeping the balance while simplifying* — the equation stays true at every step, which is why undoing operations works.
 
-**spinner (Anita).** The student resizes wheel sectors (drag boundary or ± wedge-count steppers per colour, total locked at the wheel's divisions), then spins — or fast-forwards ×10/×100 trials — while theoretical probability (sector share) and experimental tally (count + percent) update side by side. *Predict:* “With red taking 1/4 of the wheel, in 20 spins red lands closest to 2, 5, or 20 times?” *Check:* resize to a new share, state the theoretical probability as a fraction. **Aha:** probability is a *share of the wheel*, and experimental results converge toward it with trials — the gap between the two columns shrinking is the law of large numbers made visible (and why one spin proves nothing).
+**spinner.** The student resizes wheel sectors (drag boundary or ± wedge-count steppers per colour, total locked at the wheel's divisions), then spins — or fast-forwards ×10/×100 trials — while theoretical probability (sector share) and experimental tally (count + percent) update side by side. *Predict:* “With red taking 1/4 of the wheel, in 20 spins red lands closest to 2, 5, or 20 times?” *Check:* resize to a new share, state the theoretical probability as a fraction. **Aha:** probability is a *share of the wheel*, and experimental results converge toward it with trials — the gap between the two columns shrinking is the law of large numbers made visible (and why one spin proves nothing).
 
-**number-line (Marco).** The student drags a marker along the line and drags/steps the zoom window (×10 per step) between integers; tick labels re-render at each zoom in mono, and negatives/rations are placed by position, not by memorised order rules. *Predict:* “Plot order: place −0.5, 7/4, and 1.2 — commit to positions first.” *Check:* place a fresh rational (e.g. 9/4) on a zoomed window. **Aha:** numbers are *positions and distances* — between any two rationals there is always room for another (density), and “bigger” means “further right”, which makes −0.5 > −2 obvious instead of a sign rule.
+**number-line.** The student drags a marker along the line and drags/steps the zoom window (×10 per step) between integers; tick labels re-render at each zoom in mono, and negatives/rations are placed by position, not by memorised order rules. *Predict:* “Plot order: place −0.5, 7/4, and 1.2 — commit to positions first.” *Check:* place a fresh rational (e.g. 9/4) on a zoomed window. **Aha:** numbers are *positions and distances* — between any two rationals there is always room for another (density), and “bigger” means “further right”, which makes −0.5 > −2 obvious instead of a sign rule.
 
 ---
 
@@ -326,21 +326,21 @@ Phase state lives in the shell; widgets receive values and emit changes (§6). A
 
 | Engineer | Owns (widget types) | Topics covered |
 |---|---|---|
-| **Marco — numbers** | `number-line`, `fraction-bars`, `percent-bar`, `place-value`, `integer-chips` (`clock/elapsed` reserved, unbuilt) | 2 + 2 + 6 + 2 + 1 = 13 |
-| **Kenji — geometry** | `coordinate-plane`, `pythagoras`, `angle-builder`, `triangle-lab`, `circle-measure` (ext.) | 7 + 1 + 2 + 6 + 2 = 18 |
-| **Lena — functions** | `function-grapher`, `algebra-balance`, `rate-secant`, `vector-arrow` (ext.; Kenji reviews geometry readouts) | 14 + 3 + 4 + 2 = 23 |
-| **Anita — data** | `spinner`, `bar-chart-builder`, `box-plot` (reviews Kenji's `coordinate-plane` scatter mode) | 3 + 8 + 2 = 13 |
+| **Numbers** | `number-line`, `fraction-bars`, `percent-bar`, `place-value`, `integer-chips` (`clock/elapsed` reserved, unbuilt) | 2 + 2 + 6 + 2 + 1 = 13 |
+| **Geometry** | `coordinate-plane`, `pythagoras`, `angle-builder`, `triangle-lab`, `circle-measure` (ext.) | 7 + 1 + 2 + 6 + 2 = 18 |
+| **Functions** | `function-grapher`, `algebra-balance`, `rate-secant`, `vector-arrow` (ext.) | 14 + 3 + 4 + 2 = 23 |
+| **Data** | `spinner`, `bar-chart-builder`, `box-plot` | 3 + 8 + 2 = 13 |
 
-Total 67. The shell (§3) and the a11y primitives (§5) are built **once, first**: Lena builds `WidgetShell`, Anita reviews its readout/focus behaviour; all other widgets consume them and may not fork phase logic.
+Total 67 in the original catalog — 74 maths topics now carry widgets. The shell (§3) and the a11y primitives (§5) are built **once, first**: every widget consumes them and may not fork phase logic.
 
 ### Waves
 
-- **Wave 0 — Shell:** `WidgetShell` (Predict→Explore→Check state machine, §3 anatomy), token/print styles (§2), focus + aria-live primitives (§5), props contract (below). Nothing else starts until the shell is accepted.
-- **Wave 1 — the 8 spec-card widgets (§4):** `function-grapher` (Lena), `fraction-bars` + `percent-bar` + `number-line` (Marco), `coordinate-plane` + `pythagoras` (Kenji), `algebra-balance` (Lena), `spinner` (Anita). 38 of the 67 catalog assignments belong to these widget types (including their static-delivery rows, §1), and they prove every shell path.
-- **Wave 2 — the rest of Interactive:** `place-value`, `integer-chips` (Marco, thin variants on Wave-1 primitives); `angle-builder`, `triangle-lab`, `circle-measure` (Kenji); `rate-secant`, `vector-arrow` (Lena); `bar-chart-builder`, `box-plot` (Anita).
+- **Wave 0 — Shell:** `WidgetShell` (Predict→Explore→Check state machine, §3 anatomy), token/print styles (§2), focus + aria-live primitives (§5), props contract (below). Everything else builds on it.
+- **Wave 1 — the 8 spec-card widgets (§4):** `function-grapher`, `fraction-bars` + `percent-bar` + `number-line`, `coordinate-plane` + `pythagoras`, `algebra-balance`, `spinner`. 38 of the 67 catalog assignments belong to these widget types (including their static-delivery rows, §1), and they prove every shell path.
+- **Wave 2 — the rest of Interactive:** `place-value`, `integer-chips` (thin variants on Wave-1 primitives); `angle-builder`, `triangle-lab`, `circle-measure`; `rate-secant`, `vector-arrow`; `bar-chart-builder`, `box-plot`.
 - **Static diagrams (content work, not widget waves):** the 9 Static + 3 Partial topics (§1) get labelled static diagrams built from the nearest widget's rendering with controls removed. `clock/elapsed` is not built in any wave.
 
-### Shared props contract (minimal — propose, then freeze in Wave 0)
+### Shared props contract (minimal — propose, then freeze)
 
 ```ts
 import type { ReactNode } from "react";
@@ -360,4 +360,4 @@ export interface WidgetShellProps {
 }
 ```
 
-Rules: (1) `initial` values are explicit, typed per widget, and required where the widget needs a starting state — the shell's Reset restores them; (2) `onComplete` is optional and fires once on correct CHECK — never on Predict, never on Explore, never repeatedly on retry-after-pass; (3) `topicId` is optional pass-through for logging/attribution only; (4) no widget reads the store, the router, or `topic.practice` directly — Lesson/the integrator wires `topicId` + `onComplete` when mounting (§3 placement). Anything beyond this contract (streaks, mastery writes, persistence) is out of scope for the widget waves and needs a separate contract amendment.
+Rules: (1) `initial` values are explicit, typed per widget, and required where the widget needs a starting state — the shell's Reset restores them; (2) `onComplete` is optional and fires once on correct CHECK — never on Predict, never on Explore, never repeatedly on retry-after-pass; (3) `topicId` is optional pass-through for logging/attribution only; (4) no widget reads the store, the router, or `topic.practice` directly — Lesson wires `topicId` + `onComplete` when mounting (§3 placement). Anything beyond this contract (streaks, mastery writes, persistence) is out of scope and needs a separate contract amendment.

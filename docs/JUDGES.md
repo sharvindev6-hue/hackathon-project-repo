@@ -22,7 +22,7 @@ Deadline Dec 17, 11:45 PM PST · Innovation 20 · Impact 25 · Technical 25 · D
 - [ ] Library depth: **231 topics · 861 questions · 462 seed flashcards**, incl. pathways BIO3U/SCH3U/MDM4U/MCV4U
       → `src/data/curriculum.ts` assembly (`TOPICS` = 24 starter + 191 syllabus entries)
 - [ ] Mathematics Grades 7–12 pathway: **74 maths topics across 15 Ontario course routes** (Grade 7, Grade 8, MTH1W, MPM2D, MFM2P, MCR3U, MCF3M, MBF3C, MEL3E, MHF4U, MCV4U, MCT4C, MAP4C, MEL4E, MDM4U); the 36 original maths topics expanded to 5 questions each (Target-A 2/2/1 difficulty mix) and 38 new pathway topics added at 3 questions each — including Financial Literacy and Coding (G7–9) and Modelling capstones
-      → `src/data/math-junior.ts` (16) + `src/data/math-senior.ts` (15); `MATH-PATHWAY.md` §1–2; course-coverage test in `src/lib/math-integrity.test.ts`
+      → `src/data/math-junior.ts` (16) + `src/data/math-senior.ts` (15); course-coverage test in `src/lib/math-integrity.test.ts`
 - [ ] Maths route map, not just a list: **Math Path** view shows the shared G7–9 foundation splitting into university vs applied/college/workplace routes, per-course progress, tap-topic → lesson, and a "Your next step" card
       → sidebar Σ **Math Path**; `src/features/MathPathway.tsx`
 - [ ] Runs on school Chromebooks straight from the deployed URL — nothing to install, no account, no key to start

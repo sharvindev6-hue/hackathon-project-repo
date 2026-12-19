@@ -7,7 +7,7 @@ study-plan reviews, and the Progress view. This doc is the spec: the math,
 the constants, how each surface consumes it, and the honest limitations.
 
 Companion docs: `MATH-ASSESSMENT.md` (what counts as evidence),
-`MATH-PATHWAY.md` (topic prerequisites), `CANADA-MATH-LESSON-PLANS.md`
+`CANADA-MATH-LESSON-PLANS.md`
 (the K–12 lesson catalogue the topics come from).
 
 ## 1. What is stored (per topic)

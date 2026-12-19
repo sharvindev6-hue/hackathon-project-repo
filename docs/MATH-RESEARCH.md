@@ -1,7 +1,7 @@
 # Studium — Ontario Mathematics Grades 7–12: Research & Gap Blueprint
 
-**Role:** Dr. Nadia Rahman, Curriculum Research Lead (Employee #1, Studium Math Pathway Program)
-**Date:** 13 December 2026 · **Status:** Wave A deliverable — contract for Employee #3 (Pathway Architect) and Employees #5/#6 (Authors)
+**Role:** curriculum research for the Studium maths pathway
+**Date:** 13 December 2026 · **Status:** research blueprint for the maths pathway build
 **Scope:** Ontario Grades 7–12 mathematics only. All ministry expectations below are **paraphrased** in Studium's own words — no ministry text is reproduced at length. Confirm against the teacher's course outline before teaching to an exam.
 
 **How to use this document.** §1 is the Ontario structure (what must be covered). §2 is the route/prerequisite logic (what unlocks what, and what universities actually require). §3 is the EQAO assessment landscape (what placement checks should sample). §4 inventories every current Studium math topic. §5 maps §4 against §§1–3 (gaps). §6 is the buildable new-topic blueprint (31 topics). §7 lists sources.
@@ -298,7 +298,7 @@ Status key: **● Covered** (dedicated topic with matching outcomes) · **◐ Th
 
 **Conventions for #5/#6:** IDs follow the existing slug style (`g7-…`, `g8-…`, `g9-…`, `g10-…`, `mfm2p-…`, `mcf3m-…`, `mbf3c-…`, `mel3e-…`, `mct4c-…`, `map4c-…`, `mel4e-…`, `mcv4u-…`, `mdm4u-…`). `grade`/`course`/`unit` strings must match §1 strand names exactly. Each topic: definition + ELI5 + steps + worked example + 3 graded questions (mix Knowledge/Application/Thinking per §3.2; include ≥1 numeric) + 2 cards + 2–3 paraphrased outcomes + prereq. **`†` = prerequisite is itself a proposed new topic** in this table (sequence authoring accordingly); all other prereqs are existing catalogue IDs verified in §4. Targets: G7–G10 get 4–6 each; G11/G12 get 3–5 each (both maxed at 5 to open missing routes).
 
-### 6.1 Grades 7–9 (Employee #5 — `src/data/math-junior.ts` extension)
+### 6.1 Grades 7–9 (`src/data/math-junior.ts` extension)
 
 **Grade 7 — 5 new** (closes F1, C3, C4, E1-transformations, B2-proportional gaps)
 
@@ -331,7 +331,7 @@ Status key: **● Covered** (dedicated topic with matching outcomes) · **◐ Th
 | `g9-math-number-sets-density` | Number Sets, Density & Limits (Intuition) | MTH1W · B Number (B1) | B1.2/B1.3 ○; subsets of ℝ, density/infinity/limit ideas (powers already in `g9-number-sense` — do not duplicate) | `g8-math-scientific-notation-squareroots` † |
 | `g9-math-modelling-cycle` | Mathematical Modelling: Question to Model to Report | MTH1W · D Data (D2 Modelling) | D2 process ○; plan/assumptions/collect/model/report-limits (5 of 8 D EQAO items sit here) | `g9-math-data-quartiles-scatter` † (fallback: `g9-math-data`) |
 
-### 6.2 Grades 10–12 (Employee #6 — `src/data/math-senior.ts` extension)
+### 6.2 Grades 10–12 (`src/data/math-senior.ts` extension)
 
 **Grade 10 — 5 new** (MPM2D depth ×3 + MFM2P entry ×2; MFM2P Quadratics handled by dual-tagging, see note)
 
@@ -391,4 +391,4 @@ Curriculum structure was taken from ministry PDFs (not summaries alone). Univers
 12. University examples (medium confidence — verify per program/year): Waterloo Mathematics admissions (MHF4U + MCV4U required) https://uwaterloo.ca/future-students/admissions/admission-requirements/mathematics/high-school/domestic/ontario · Western Ontario high-school requirements (CS: MHF4U + MCV4U + …) https://welcome.uwo.ca/next-steps/requirements/ontario-high-school.html · Cutoffs.ca aggregate of 1,582 programs (MHF4U 497 required, MCV4U 331, MDM4U 13) https://cutoffs.ca/courses
 13. Studium catalogue files consulted (counts in §4): `studium/src/data/curriculum.ts`, `ontario-junior.ts`, `ontario-senior.ts`, `ontario-pathways.ts` (plus `SYLLABUS.md`/`TEAM.md` for context; SYLLABUS course table predates the pathways file and should be refreshed by #10).
 
-*— End of MATH-RESEARCH.md · Dr. Nadia Rahman, Curriculum Research Lead · Next: Employee #3 (Aisha Bello) to convert §6 into `MATH-PATHWAY.md`.*
+*— End of MATH-RESEARCH.md.*
