@@ -4,34 +4,11 @@ import {
   SUBJECTS, questionsForTopic, syllabusTopicsForGrade, topicById,
 } from "../data/curriculum";
 import { masteryByTopic } from "../lib/insights";
-import { widgetForTopic, type WidgetKey } from "../lib/widget-map";
+import { widgetForTopic } from "../lib/widget-map";
 import { profileGrade } from "../types";
 import type { NavOpts, ViewName } from "../types";
 import { IconArrow, IconCheck } from "../components/icons";
-import { AlgebraBalance } from "./widgets/AlgebraBalance";
-import { AngleBuilder } from "./widgets/AngleBuilder";
-import { BarChartBuilder } from "./widgets/BarChartBuilder";
-import { BoxPlotExplorer } from "./widgets/BoxPlotExplorer";
-import { CircleMeasure } from "./widgets/CircleMeasure";
-import { CoordinatePlane } from "./widgets/CoordinatePlane";
-import { FractionBars } from "./widgets/FractionBars";
-import { FunctionGrapher } from "./widgets/FunctionGrapher";
-import { LinearExplorer } from "./widgets/LinearExplorer";
-import { IntegerChips, NumberLine } from "./widgets/NumberLine";
-import { PercentBar } from "./widgets/PercentBar";
-import { PlaceValue } from "./widgets/PlaceValue";
-import { PythagorasLab } from "./widgets/PythagorasLab";
-import { RateSecant } from "./widgets/RateSecant";
-import {
-  CodeTraceDiagram,
-  DerivativeTreeDiagram,
-  ModellingCycleDiagram,
-  OrthographicViewsDiagram,
-  SamplingDiagram,
-} from "./widgets/StaticDiagrams";
-import { SpinnerLab } from "./widgets/SpinnerLab";
-import { TriangleLab } from "./widgets/TriangleLab";
-import { VectorArrow } from "./widgets/VectorArrow";
+import { WidgetRenderer } from "./widgets/WidgetRenderer";
 
 /**
  * Lesson-first learning (IXL-style, Studium brand): teach the concept with
@@ -55,13 +32,17 @@ export function LessonView({ go, topicId }: { go: (v: ViewName, opts?: NavOpts) 
   }, [ordered, mastered]);
 
   const [selectedId, setSelectedId] = useState<string | undefined>(topicId ?? defaultTopicId);
-  // Follow navigation intents (Path/Dashboard/Planner/Syllabus all land here).
-  useEffect(() => { if (topicId) setSelectedId(topicId); }, [topicId]);
-  useEffect(() => {
-    if (!selectedId || !topicById(selectedId)) setSelectedId(defaultTopicId);
-  }, [selectedId, defaultTopicId]);
+  // Follow navigation intents (Path/Dashboard/Planner/Syllabus all land here)
+  // with the render-phase "adjust state when a prop changes" pattern.
+  const [prevTopicIdProp, setPrevTopicIdProp] = useState(topicId);
+  if (topicId !== prevTopicIdProp) {
+    setPrevTopicIdProp(topicId);
+    if (topicId) setSelectedId(topicId);
+  }
+  // Resolve an absent/invalid selection during render (no effect fix-up).
+  const resolvedId = selectedId && topicById(selectedId) ? selectedId : defaultTopicId;
 
-  const topic = selectedId ? topicById(selectedId) : undefined;
+  const topic = resolvedId ? topicById(resolvedId) : undefined;
   const subject = topic ? SUBJECTS.find((s) => s.id === topic.subjectId) : undefined;
   const index = topic ? ordered.findIndex((t) => t.id === topic.id) : -1;
   const prev = index > 0 ? ordered[index - 1] : undefined;
@@ -73,7 +54,14 @@ export function LessonView({ go, topicId }: { go: (v: ViewName, opts?: NavOpts) 
   const [revealed, setRevealed] = useState(false);
   const [explored, setExplored] = useState(false);
   const seenRef = useRef<string | null>(null);
-  useEffect(() => { setRevealed(false); setExplored(false); }, [selectedId]);
+  // Render-phase adjust keyed by resolvedId: reset per-topic interaction
+  // state when the resolved topic changes.
+  const [prevResolvedId, setPrevResolvedId] = useState(resolvedId);
+  if (resolvedId !== prevResolvedId) {
+    setPrevResolvedId(resolvedId);
+    setRevealed(false);
+    setExplored(false);
+  }
   useEffect(() => {
     if (topic && seenRef.current !== topic.id) {
       seenRef.current = topic.id;
@@ -173,7 +161,7 @@ export function LessonView({ go, topicId }: { go: (v: ViewName, opts?: NavOpts) 
           </p>
           {/* Keyed by topic so widget state resets when switching topics. */}
           <div key={topic.id} style={{ marginTop: 12 }}>
-            <ExploreWidget widgetKey={widgetKey} topicId={topic.id} onComplete={handleWidgetComplete} />
+            <WidgetRenderer widgetKey={widgetKey} topicId={topic.id} onComplete={handleWidgetComplete} />
           </div>
         </section>
       )}
@@ -237,79 +225,3 @@ export function LessonView({ go, topicId }: { go: (v: ViewName, opts?: NavOpts) 
   );
 }
 
-/**
- * Renders the built widget for a `WidgetKey` from `widgetForTopic`.
- * The switch is exhaustive over the key union: adding a key to
- * `WidgetKey` without a case here (or a topic to `WIDGET_TOPICS`, e.g.
- * angle-builder / vector-arrow when their components land) is a
- * compile error via the `never` default below.
- */
-function ExploreWidget({
-  widgetKey,
-  topicId,
-  onComplete,
-}: {
-  widgetKey: WidgetKey;
-  topicId: string;
-  onComplete: () => void;
-}) {
-  switch (widgetKey) {
-    case "linear-explorer":
-      // LinearExplorerProps has no topicId pass-through.
-      return <LinearExplorer onComplete={onComplete} />;
-    case "number-line":
-      return <NumberLine onComplete={onComplete} topicId={topicId} />;
-    case "integer-chips":
-      return <IntegerChips onComplete={onComplete} topicId={topicId} />;
-    case "fraction-bars":
-      return <FractionBars onComplete={onComplete} topicId={topicId} />;
-    case "percent-bar":
-      return <PercentBar onComplete={onComplete} topicId={topicId} />;
-    case "place-value":
-      return <PlaceValue onComplete={onComplete} topicId={topicId} />;
-    case "coordinate-plane":
-      return <CoordinatePlane onComplete={onComplete} topicId={topicId} />;
-    case "pythagoras":
-      return <PythagorasLab onComplete={onComplete} topicId={topicId} />;
-    case "triangle-lab":
-      return <TriangleLab onComplete={onComplete} topicId={topicId} />;
-    case "circle-measure":
-      return <CircleMeasure onComplete={onComplete} topicId={topicId} />;
-    case "function-grapher":
-      return (
-        <FunctionGrapher
-          onComplete={onComplete}
-          topicId={topicId}
-          initialMode={topicId.includes("quadratic") ? "quadratic" : "linear"}
-        />
-      );
-    case "algebra-balance":
-      return <AlgebraBalance onComplete={onComplete} topicId={topicId} />;
-    case "rate-secant":
-      return <RateSecant onComplete={onComplete} topicId={topicId} />;
-    case "spinner":
-      return <SpinnerLab onComplete={onComplete} topicId={topicId} />;
-    case "bar-chart":
-      return <BarChartBuilder onComplete={onComplete} topicId={topicId} />;
-    case "box-plot":
-      return <BoxPlotExplorer onComplete={onComplete} topicId={topicId} />;
-    case "angle-builder":
-      return <AngleBuilder onComplete={onComplete} topicId={topicId} />;
-    case "vector-arrow":
-      return <VectorArrow onComplete={onComplete} topicId={topicId} />;
-    case "static-code-trace":
-      return <CodeTraceDiagram onComplete={onComplete} topicId={topicId} />;
-    case "static-modelling-cycle":
-      return <ModellingCycleDiagram onComplete={onComplete} topicId={topicId} />;
-    case "static-views":
-      return <OrthographicViewsDiagram onComplete={onComplete} topicId={topicId} />;
-    case "static-derivative-tree":
-      return <DerivativeTreeDiagram onComplete={onComplete} topicId={topicId} />;
-    case "static-sampling":
-      return <SamplingDiagram onComplete={onComplete} topicId={topicId} />;
-    default: {
-      const exhaustive: never = widgetKey;
-      return exhaustive;
-    }
-  }
-}
