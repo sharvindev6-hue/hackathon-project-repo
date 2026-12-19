@@ -2,6 +2,8 @@
 
 **Study calmly. Remember deeply.**
 
+**Live demo:** https://studium-bay-six.vercel.app
+
 Studium is a study app for Ontario students in Grades 7–12. It takes one topic at a time:
 learn it properly, prove you can do it without hints, then review it right before you'd
 forget it. Ten minutes a day is the whole ask.

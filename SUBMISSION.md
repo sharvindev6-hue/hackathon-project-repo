@@ -4,7 +4,7 @@
 
 > Studium is an AI study companion that takes Ontario students in Grades 7–12 from "I don't get this" to a proven, exam-ready skill in ten calm minutes a day. No account and no API key to start — it teaches first, makes the student do the thinking, and proves it worked.
 
-**Live demo:** [PASTE DEPLOYED URL HERE] · **Repo:** [PASTE REPO URL HERE]
+**Live demo:** https://studium-bay-six.vercel.app · **Repo:** https://github.com/sharvindev6-hue/studium
 **Deadline:** Dec 17, 11:45 PM PST · **Judging:** Innovation 20 · Impact 25 · Technical 25 · Design 15 · Presentation 15
 
 ---
