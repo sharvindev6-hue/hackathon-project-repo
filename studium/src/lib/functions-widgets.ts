@@ -73,12 +73,19 @@ export function quadraticIntercepts(a: number, b: number, c: number): number[] {
   return r1 <= r2 ? [r1, r2] : [r2, r1];
 }
 
-/** Slope (dy/dx) between two points; NaN when dx === 0. */
+/**
+ * Slope (dy/dx) between two points; NaN when dx === 0.
+ * Kept NaN (not null) because RateSecant renders the value directly and
+ * relies on NaN formatting. Callers that must distinguish a vertical
+ * line should use geometry-widgets.slopeBetween (null sentinel) instead
+ * of printing this NaN by accident.
+ */
 export function slopeBetween(p: Point, q: Point): number {
   const dx = q.x - p.x;
   if (dx === 0) return Number.NaN;
   return (q.y - p.y) / dx;
 }
+
 
 /**
  * Average rate of change of `fn` from `from` to `to`:

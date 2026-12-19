@@ -6,7 +6,7 @@
  *
  * The plot is square (equal x/y scale) so the drawn direction is the
  * true direction. Readouts give the components, the placement by signs
- * (exact words from geometry2-widgets.quadrantOf), the magnitude from
+ * (exact words from geometry2-widgets.vectorLocation), the magnitude from
  * Pythagoras to 1dp (with an exact √n form when Δx² + Δy² is a
  * non-square integer, e.g. √13 ≈ 3.6 for (2, 3)), and the direction in
  * degrees anticlockwise from the positive x-axis, 0° to 360° — undefined
@@ -20,7 +20,7 @@ import { useId, useState } from "react";
 import { WidgetShell } from "./WidgetShell";
 import { DraggablePoint, ReadoutLine, SliderRow, SvgAxes } from "./primitives";
 import { clamp, fmtNum, pxToX, pxToY, xToPx, yToPx } from "../../lib/widgetkit";
-import { quadrantOf, vectorDirection, vectorMagnitude } from "../../lib/geometry2-widgets";
+import { vectorLocation, vectorDirection, vectorMagnitude } from "../../lib/geometry2-widgets";
 
 export interface VectorArrowProps {
   /** Forwarded to WidgetShell: fired once with true on the first correct check. */
@@ -80,7 +80,7 @@ export function VectorArrow({ onComplete }: VectorArrowProps) {
   const isZero = dx === 0 && dy === 0;
   const magnitude = vectorMagnitude(dx, dy);
   const direction = vectorDirection(dx, dy);
-  const placement = quadrantOf(dx, dy);
+  const placement = vectorLocation(dx, dy);
   const placementPhrase = isZero
     ? "at the origin — the zero vector"
     : placement.startsWith("Quadrant")

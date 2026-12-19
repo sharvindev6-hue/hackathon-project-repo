@@ -47,7 +47,10 @@ export function angleDegrees(from: Point, to: Point): number {
  * 0° after normalisation) that is neither acute nor reflex; it is included
  * so the classification is total over [0, 360) without mislabelling 0°.
  */
-export type AngleClass = "zero" | "acute" | "right" | "obtuse" | "straight" | "reflex";
+export type VectorAngleClass = "zero" | "acute" | "right" | "obtuse" | "straight" | "reflex";
+
+/** @deprecated Original name; prefer VectorAngleClass (distinct from geometry-widgets.AngleClass). */
+export type AngleClass = VectorAngleClass;
 
 /**
  * Classify a normalised measure: 0 → "zero", (0, 90) → "acute", exactly
@@ -55,7 +58,7 @@ export type AngleClass = "zero" | "acute" | "right" | "obtuse" | "straight" | "r
  * (180, 360) → "reflex". Input is normalised first, so classifyAngle(−90)
  * is "reflex" (270°) and classifyAngle(450) is "right" (90°).
  */
-export function classifyAngle(deg: number): AngleClass {
+export function classifyAngle(deg: number): VectorAngleClass {
   const d = normalizeDegrees(deg);
   if (d === 0) return "zero";
   if (d < 90) return "acute";
@@ -141,10 +144,13 @@ export type VectorLocation =
   | "negative y-axis"
   | "origin";
 
-export function quadrantOf(dx: number, dy: number): VectorLocation {
+export function vectorLocation(dx: number, dy: number): VectorLocation {
   if (dx === 0 && dy === 0) return "origin";
   if (dy === 0) return dx > 0 ? "positive x-axis" : "negative x-axis";
   if (dx === 0) return dy > 0 ? "positive y-axis" : "negative y-axis";
   if (dx > 0) return dy > 0 ? "Quadrant I" : "Quadrant IV";
   return dy > 0 ? "Quadrant II" : "Quadrant III";
 }
+
+/** @deprecated Alias kept for existing imports; prefer vectorLocation. */
+export const quadrantOf = vectorLocation;

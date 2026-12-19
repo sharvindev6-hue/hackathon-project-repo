@@ -26,7 +26,7 @@ import {
   smallerAngle,
   supplement,
   unwrapDegreesNear,
-  type AngleClass,
+  type VectorAngleClass,
 } from "../../lib/geometry2-widgets";
 
 export interface AngleBuilderProps {
@@ -55,7 +55,7 @@ function polar(deg: number, radius: number): { x: number; y: number } {
   return { x: CX + radius * Math.cos(rad), y: CY - radius * Math.sin(rad) };
 }
 
-const CLASS_WORDS: Record<AngleClass, string> = {
+const CLASS_WORDS: Record<VectorAngleClass, string> = {
   zero: "zero angle — the two rays coincide (0°)",
   acute: "acute — greater than 0° and less than 90°",
   right: "right angle — exactly 90°",

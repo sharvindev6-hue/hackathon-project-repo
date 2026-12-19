@@ -5,7 +5,7 @@ import {
   classifyAngle,
   complement,
   normalizeDegrees,
-  quadrantOf,
+  vectorLocation,
   smallerAngle,
   supplement,
   unwrapDegreesNear,
@@ -256,27 +256,27 @@ describe("vectorDirection", () => {
   });
 });
 
-describe("quadrantOf", () => {
+describe("vectorLocation", () => {
   it("names the four standard quadrants from the signs", () => {
-    expect(quadrantOf(3, 4)).toBe("Quadrant I");
-    expect(quadrantOf(-3, 4)).toBe("Quadrant II");
-    expect(quadrantOf(-3, -4)).toBe("Quadrant III");
-    expect(quadrantOf(3, -4)).toBe("Quadrant IV");
+    expect(vectorLocation(3, 4)).toBe("Quadrant I");
+    expect(vectorLocation(-3, 4)).toBe("Quadrant II");
+    expect(vectorLocation(-3, -4)).toBe("Quadrant III");
+    expect(vectorLocation(3, -4)).toBe("Quadrant IV");
   });
 
   it("names each signed axis when exactly one component is zero", () => {
-    expect(quadrantOf(5, 0)).toBe("positive x-axis");
-    expect(quadrantOf(-5, 0)).toBe("negative x-axis");
-    expect(quadrantOf(0, 5)).toBe("positive y-axis");
-    expect(quadrantOf(0, -5)).toBe("negative y-axis");
+    expect(vectorLocation(5, 0)).toBe("positive x-axis");
+    expect(vectorLocation(-5, 0)).toBe("negative x-axis");
+    expect(vectorLocation(0, 5)).toBe("positive y-axis");
+    expect(vectorLocation(0, -5)).toBe("negative y-axis");
   });
 
   it("names the origin for the zero vector", () => {
-    expect(quadrantOf(0, 0)).toBe("origin");
+    expect(vectorLocation(0, 0)).toBe("origin");
   });
 
   it("treats fractional components by sign alone", () => {
-    expect(quadrantOf(0.5, -0.25)).toBe("Quadrant IV");
-    expect(quadrantOf(-0.1, 0)).toBe("negative x-axis");
+    expect(vectorLocation(0.5, -0.25)).toBe("Quadrant IV");
+    expect(vectorLocation(-0.1, 0)).toBe("negative x-axis");
   });
 });

@@ -1,8 +1,8 @@
 /**
  * Topic → widget registry for the "Explore it" section in Lesson.
  *
- * Source of truth: VISUAL-MATH.md §1 catalog (67 mathematics topics:
- * 55 Interactive / 9 Static / 3 Partial). This map follows its rows exactly:
+ * Source of truth: VISUAL-MATH.md §1 catalog (74 mathematics topics).
+ * This map follows its rows exactly:
  *
  * - Interactive topics map to their catalog widget. The last two —
  *   `angle-builder` (AngleBuilder) and `vector-arrow` (VectorArrow),
@@ -13,7 +13,7 @@
  *   visuals (contract C2 in EVERY-QUESTION.md): code traces, the modelling
  *   cycle, orthographic views, derivative-rule trees, and sampling choice
  *   cards — steppers/selectors, never fake drag charts (VISUAL-MATH.md
- *   §211-215 pedagogy binding). Every mathematics topic (67) now maps.
+ *   §211-215 pedagogy binding). Every mathematics topic (74) now maps.
  *
  * Linear topics: the catalog puts `math-linear-functions-graphs` and
  * `g8-math-linear-relations` under `function-grapher`; both are specifically
@@ -47,7 +47,7 @@ export type WidgetKey =
   | "static-derivative-tree"
   | "static-sampling";
 
-/** topicId → widget key, for every mathematics topic with a built widget (67). */
+/** topicId → widget key, for every mathematics topic with a built widget (74). */
 export const WIDGET_TOPICS: Record<string, WidgetKey> = {
   // number-line (2 Interactive)
   "g7-math-rational-numbers": "number-line",
