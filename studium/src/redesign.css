@@ -239,182 +239,6 @@ body {
   .main-inner { padding-bottom: 120px; }
 }
 
-/* ---------- homepage (marketing) — premium pass 2 ---------- */
-.lp { background: transparent; }
-.lp-nav {
-  backdrop-filter: blur(18px) saturate(1.5); background: rgba(243,246,241,0.86);
-  border-bottom: 1px solid rgba(222,232,222,0.9); box-shadow: 0 12px 32px -22px rgba(10,42,34,0.45);
-}
-.lp-brand-mark { background: linear-gradient(140deg, #12A97B, #08573F); box-shadow: 0 6px 16px -4px rgba(18,169,123,0.6); border-radius: 11px; }
-.lp-links a { border-radius: 999px; padding: 8px 14px; font-weight: 600; transition: background 140ms ease-out, color 140ms ease-out; }
-.lp-links a:hover { background: var(--primary-tint); color: var(--primary-hover); }
-.lp-login { border-radius: 999px; font-weight: 700; }
-.lp-login:hover { background: var(--primary-tint); }
-
-/* hero: giant Sora headline, gradient second line */
-.lp .lp-hero h1 {
-  font-family: "Sora", "Instrument Sans", system-ui, sans-serif;
-  font-size: clamp(46px, 6vw, 78px); line-height: 1.0; font-weight: 800; letter-spacing: -0.042em;
-}
-.lp .lp-hero h1 em {
-  font-style: normal;
-  background: linear-gradient(92deg, #0A6B4F 5%, #12B57F 45%, #E8930C 95%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.lp-hero-sub { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.65; }
-.lp-pill {
-  border: 1px solid #CDE8D8; background: linear-gradient(140deg, #FFFFFF, #EFF7F0);
-  border-radius: 999px; font-weight: 700; box-shadow: 0 8px 20px -10px rgba(10,42,34,0.35);
-}
-.lp-pill-dot { background: #12B57F; box-shadow: 0 0 0 0 rgba(18,181,127,0.5); animation: lpPing 2s ease-out infinite; }
-@keyframes lpPing { 0% { box-shadow: 0 0 0 0 rgba(18,181,127,0.45); } 70% { box-shadow: 0 0 0 7px rgba(18,181,127,0); } 100% { box-shadow: 0 0 0 0 rgba(18,181,127,0); } }
-.lp .lp-hero h1 .lp-hl { background: none !important; } /* gradient text on the em owns the hero accent — no marker bar over glyphs */
-.lp-hero-stats dt, .lp-proof-stats dt {
-  font-family: "Sora", "Instrument Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #0B7A5A, #08573F 55%, #B97B12);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.lp .lp-hero-stats { border-top: 2px solid rgba(10,107,79,0.14); }
-
-/* hero product mock: tilted, glowing, straightens on hover */
-.lp .lp-mock {
-  border-radius: 28px; border: 1px solid #D9E8D9; background: linear-gradient(180deg, #FFFFFF, #F6FAF4);
-  transform: rotate(-1.3deg);
-  box-shadow: 0 4px 10px rgba(10,42,34,0.06), 0 40px 80px -24px rgba(8,43,34,0.45), 0 0 0 8px rgba(18,181,127,0.05);
-  transition: transform 350ms cubic-bezier(0.22,1,0.36,1), box-shadow 350ms ease-out;
-}
-.lp .lp-mock:hover { transform: rotate(0deg) translateY(-5px); box-shadow: 0 6px 14px rgba(10,42,34,0.06), 0 52px 96px -24px rgba(8,43,34,0.5), 0 0 0 8px rgba(18,181,127,0.07); }
-.lp-float {
-  border-radius: 18px; border: 1px solid #D9E8D9; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
-  box-shadow: 0 24px 48px -16px rgba(10,42,34,0.4);
-}
-.lp-float-icon { border-radius: 12px; }
-.lp-float-icon--amber { background: linear-gradient(140deg, #F7CE7E, #E8930C); color: #3A2700; box-shadow: 0 8px 16px -6px rgba(217,119,6,0.7); }
-
-/* all section headings: big, tight, Sora */
-.lp .lp-section-head h2, .lp .lp-cta-copy h2, .lp .lp-proof-head h2, .lp .lp-how h2, .lp .lp-faq-grid h2 {
-  font-family: "Sora", "Instrument Sans", system-ui, sans-serif;
-  font-size: clamp(36px, 4.8vw, 60px); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em;
-}
-.lp-ghost-word, .lp-ghost-num {
-  font-family: "Sora", "Instrument Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em;
-}
-.lp-outline-text {
-  font-family: "Sora", "Instrument Sans", system-ui, sans-serif; font-weight: 800; color: transparent;
-  -webkit-text-stroke: 2px rgba(10,107,79,0.55);
-}
-
-/* marquee band: deep green strip, amber codes */
-.lp-marquee {
-  background: linear-gradient(90deg, #081B15, #0C3629 50%, #081B15);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(255,255,255,0.08), 0 18px 36px -20px rgba(8,27,21,0.6);
-}
-.lp-marquee-label { color: #9DB8AB; }
-.lp-marquee-code {
-  color: #F7B955; border: 1px solid rgba(247,185,85,0.35); background: rgba(238,155,27,0.10);
-  border-radius: 10px; font-weight: 700;
-}
-
-/* cards everywhere: soft gradient surface, lift + glow on hover */
-.lp-tile, .lp-subject, .lp-topic, .lp-step, .lp-stack-card, .lp-faq-item, .lp-quote, .lp-hpanel {
-  border: 1px solid #DFE9DF; border-radius: 22px;
-  background: linear-gradient(180deg, #FFFFFF, #F6FAF4);
-  box-shadow: 0 1px 2px rgba(10,42,34,0.05), 0 16px 36px -16px rgba(10,42,34,0.18);
-}
-@media (hover: hover) {
-  .lp-tile:hover, .lp-subject:hover, .lp-topic:hover, .lp-step:hover, .lp-faq-item:hover {
-    transform: translateY(-4px) rotate(-0.25deg);
-    box-shadow: 0 2px 4px rgba(10,42,34,0.05), 0 28px 52px -18px rgba(10,67,50,0.35), 0 0 0 1px rgba(18,181,127,0.25);
-  }
-}
-.lp-tile, .lp-subject, .lp-topic, .lp-step, .lp-faq-item { transition: transform 220ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms ease-out; }
-.lp-subject-dot { box-shadow: 0 0 0 4px rgba(10,107,79,0.12); }
-.lp-subject--feature { background: linear-gradient(150deg, #0C3026, #0A211B 60%); border-color: rgba(255,255,255,0.12); color: #EAF3ED; box-shadow: 0 30px 60px -20px rgba(8,27,21,0.55); }
-.lp-subject--feature .lp-subject-name { color: #fff; }
-.lp-topic-start, .lp-subject-cta {
-  border-radius: 999px; font-weight: 700; color: #fff;
-  background: linear-gradient(135deg, #12B57F, #0A6B4F); box-shadow: 0 10px 20px -8px rgba(10,107,79,0.7);
-}
-.lp-topic-start:hover, .lp-subject-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.lp-bookmark:hover { color: #D97706; transform: scale(1.12) rotate(-6deg); }
-.lp-bookmark { transition: transform 160ms ease-out, color 160ms ease-out; }
-.lp-search-box {
-  border: 1.5px solid #C9DCC9; border-radius: 20px; background: #FFFFFF;
-  box-shadow: 0 1px 2px rgba(10,42,34,0.05), 0 20px 44px -18px rgba(10,42,34,0.28);
-}
-.lp-search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 5px rgba(10,107,79,0.15), 0 20px 44px -18px rgba(10,42,34,0.28); }
-
-/* how-it-works panels */
-.lp-hpanel { border-radius: 28px; overflow: hidden; }
-.lp-hpanel--dark {
-  background:
-    radial-gradient(480px 260px at 85% -20%, rgba(18,185,127,0.45), transparent 65%),
-    radial-gradient(380px 220px at -10% 115%, rgba(238,155,27,0.30), transparent 65%),
-    linear-gradient(140deg, #0C3026, #081B15 65%);
-  border-color: rgba(255,255,255,0.12); color: #DCEAE1;
-}
-.lp-hpanel--dark h3 { color: #fff; }
-.lp-hpanel-num, .lp-step-num {
-  font-family: "Sora", "Instrument Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #0B7A5A, #E8930C);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.lp-hpanel--dark .lp-hpanel-num { background: linear-gradient(135deg, #3ED598, #F7B955); -webkit-background-clip: text; background-clip: text; }
-.lp-stack-card--dark { background: linear-gradient(150deg, #0C3026, #081B15); color: #DCEAE1; border-color: rgba(255,255,255,0.12); }
-.lp-stack-card--dark .lp-stack-num { color: #F7B955; }
-.lp-stack-card--tint { background: linear-gradient(150deg, #EAF7F0, #DFF3EA); }
-
-/* proof band: deep dark, glass quotes */
-.lp-proof {
-  background:
-    radial-gradient(700px 340px at 88% -20%, rgba(18,185,127,0.35), transparent 65%),
-    radial-gradient(560px 300px at -8% 115%, rgba(238,155,27,0.22), transparent 65%),
-    linear-gradient(140deg, #0C3026, #07150F 70%);
-  color: #DCEAE1;
-}
-.lp-proof h2, .lp-proof-head h2 { color: #fff; }
-.lp-proof-lead { color: #A9C4B6; }
-.lp-quote {
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #EAF3ED;
-  backdrop-filter: blur(8px); box-shadow: 0 24px 48px -20px rgba(0,0,0,0.55);
-}
-.lp-quote--big { font-family: "Sora", "Instrument Sans", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.015em; }
-.lp-stars { color: #F7B955; }
-.lp-eyebrow--dark { color: #F7B955; }
-
-/* flash demo (no transform overrides — the flip owns transform) */
-.lp-flash-face {
-  border-radius: 24px; border: 1px solid #D9E8D9;
-  box-shadow: 0 2px 4px rgba(10,42,34,0.06), 0 30px 60px -20px rgba(10,42,34,0.4);
-}
-.lp-flash-hint { color: var(--primary-hover); font-weight: 700; }
-
-/* FAQ */
-.lp-faq-item summary { font-weight: 700; cursor: pointer; }
-.lp-faq-item summary:hover { color: var(--primary-hover); }
-
-/* CTA + footer */
-.lp-cta-copy h2 { text-wrap: balance; }
-.lp-btn-amber {
-  background: linear-gradient(135deg, #F5B544, #E8930C 60%, #D97706) !important; color: #2E1C00 !important;
-  border-radius: 14px; font-weight: 800;
-  box-shadow: 0 4px 0 #92600A, 0 14px 28px -10px rgba(217,119,6,0.65);
-}
-.lp-btn-amber:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #92600A, 0 18px 32px -10px rgba(217,119,6,0.7); }
-.lp-cta-field input, .lp-cta-form input { border-radius: 14px; border: 1.5px solid #C9DCC9; box-shadow: var(--shadow-sm); }
-.lp-cta-field input:focus, .lp-cta-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 5px rgba(10,107,79,0.15); outline: none; }
-.lp-footer { background: linear-gradient(180deg, #0C2A22, #06120D); color: #A9C4B6; }
-.lp-footer a { color: #DCEAE1; }
-.lp-footer a:hover { color: #F7B955; }
-.lp-footer-brand { color: #fff; }
-.lp-footer-base { border-top: 1px solid rgba(255,255,255,0.12); color: #7E9A8D; }
-.lp-eyebrow--dark, .lp-mock-eyebrow { color: #E8930C; }
-.lp-hpanel--dark .lp-eyebrow--dark, .lp-stack-card--dark .lp-eyebrow--dark { color: #F7B955; }
-@media (prefers-reduced-motion: reduce) {
-  .lp-pill-dot { animation: none; }
-  .lp .lp-mock { transform: none; }
-  .lp-tile:hover, .lp-subject:hover, .lp-topic:hover, .lp-step:hover, .lp-faq-item:hover { transform: none; }
-}
 
 /* ---------- ambient background animation ---------- */
 /* Layer 1: slow aurora drift (emerald / amber / sky glows breathing behind everything) */
@@ -439,16 +263,9 @@ body::after {
   animation: dotDrift 90s linear infinite;
 }
 @keyframes dotDrift { to { background-position: 220px 220px; } }
-/* Hero blobs float gently (homepage decorative shapes) */
-.lp-blob { animation: blobFloat 9s ease-in-out infinite alternate; }
-.lp-blob--b { animation-duration: 12s; animation-delay: -4s; }
-@keyframes blobFloat {
-  from { transform: translate3d(0, -10px, 0) scale(1); }
-  to { transform: translate3d(14px, 16px, 0) scale(1.08); }
-}
 /* Dark panels: light slowly sweeps through their gradient */
-.next-step, .lp-hpanel--dark, .lp-proof, .sidebar {
-  background-size: 170% 170%, 170% 170%, 170% 170%;
+.next-step, .sidebar {
+  background-size: 170% 170%, 170% 170%;
   animation: panelSheen 16s ease-in-out infinite alternate;
 }
 @keyframes panelSheen {
@@ -456,12 +273,5 @@ body::after {
   to { background-position: 60% 40%, 40% 60%, 55% 45%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after, .lp-blob, .next-step, .lp-hpanel--dark, .lp-proof, .sidebar { animation: none; }
+  body::before, body::after, .next-step, .sidebar { animation: none; }
 }
-
-/* ---------- hero 3D diorama (Three.js canvas, decorative) ---------- */
-.hero3d { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.hero3d canvas { display: block; width: 100%; height: 100%; }
-.lp-hero > .lp-hero-grid { position: relative; z-index: 1; }
-@media (max-width: 1023px) { .hero3d { display: none; } }
-

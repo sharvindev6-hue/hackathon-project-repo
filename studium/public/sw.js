@@ -1,7 +1,7 @@
 // Studium service worker — app-shell caching for reliable offline use.
 // Bump CACHE_VERSION whenever this file changes so old caches are dropped
 // on activate (see OFFLINE.md).
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const CACHE_NAME = `studium-${CACHE_VERSION}`;
 const INDEX_URL = new URL("./index.html", self.location.href).href;
 
