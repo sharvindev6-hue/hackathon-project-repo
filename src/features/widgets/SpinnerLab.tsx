@@ -1,5 +1,5 @@
 /**
- * SpinnerLab — Anita's spinner widget (VISUAL-MATH §1 spinner, §4 aha).
+ * SpinnerLab — the spinner widget (VISUAL-MATH §1 spinner, §4 aha).
  *
  * An equal-sector wheel numbered 1..N (the numbers are the primary
  * channel, so sector identity never rides on colour alone: even sectors

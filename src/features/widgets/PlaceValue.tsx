@@ -1,5 +1,5 @@
 /**
- * PlaceValue — Marco's place-value widget (VISUAL-MATH §1).
+ * PlaceValue — the place-value widget (VISUAL-MATH §1).
  *
  * Hundreds/tens/ones columns with per-place steppers (0–9). Each column
  * shows that many labelled blocks (100 flats, 10 rods, 1 cubes), so a

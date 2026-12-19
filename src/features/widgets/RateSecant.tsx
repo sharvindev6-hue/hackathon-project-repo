@@ -1,5 +1,5 @@
 /**
- * RateSecant — Lena's rate-secant widget (VISUAL-MATH §1).
+ * RateSecant — the rate-secant widget (VISUAL-MATH §1).
  *
  * Curve y = x². Point A is fixed at x = 1 to start (draggable along the
  * curve), point B is draggable along the curve too. The teal secant line
@@ -7,7 +7,7 @@
  * between the two x-values. The dashed ink tangent at A is the limit the
  * secant slope approaches as B closes in (slope 2 at A, where x = 1).
  *
- * Marco's integrator rules: the shell grades only its own answers, so the
+ * Shell grading rules: the shell grades only its own answers, so the
  * check is a self-contained numeric question with a bare ASCII answer and
  * "type just the number" in the prompt; the explore controls (B-closer
  * button, A/B sliders, draggable points) stay live beside the check.

@@ -4,7 +4,7 @@ import { resolveQuestionVisual } from "./question-visual";
 import { WIDGET_TOPICS, widgetForTopic } from "./widget-map";
 
 /**
- * EVERY-QUESTION coverage gate (CEO integration, Wave 1):
+ * EVERY-QUESTION coverage gate:
  * every mathematics topic has a visual in its lesson, and every
  * mathematics quiz question resolves a visual in the quiz.
  * If a future topic/question is added without a visual, this fails.

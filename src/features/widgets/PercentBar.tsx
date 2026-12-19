@@ -1,5 +1,5 @@
 /**
- * PercentBar — Marco's percent widget (VISUAL-MATH §1, §4).
+ * PercentBar — the percent widget (VISUAL-MATH §1, §4).
  *
  * A 0–100 bar over a stated whole: the shaded teal segment is the
  * percent *as a length of the whole*, read out in dollars ($80 sweater,

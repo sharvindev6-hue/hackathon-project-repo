@@ -1,5 +1,5 @@
 /**
- * BarChartBuilder — Anita's bar-chart widget (VISUAL-MATH §1
+ * BarChartBuilder — the bar-chart widget (VISUAL-MATH §1
  * bar-chart-builder, 8 topics). Four bars (A–D), each driven by a stepper
  * AND a SliderRow mirror. The mean (solid ink line across the bars,
  * labelled in words + mono number) pulls toward a growing bar while the

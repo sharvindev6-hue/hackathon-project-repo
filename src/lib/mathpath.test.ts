@@ -8,7 +8,7 @@ import { orderSyllabusTopics, topicsForGrade } from "../data/curriculum";
 import type { Topic } from "../types";
 
 // Synthetic fixtures in the style of path.test.ts, using the real
-// MATH-PATHWAY.md ids/prereq shapes where the graph shape matters.
+// maths pathway ids/prereq shapes where the graph shape matters.
 const makeTopic = (id: string, prereq?: string[], extra: Partial<Topic> = {}): Topic => ({
   id, subjectId: "mathematics", title: `Topic ${id}`, level: "Core",
   blurb: "b", definition: "d", eli5: "e", steps: ["s"], example: "x",

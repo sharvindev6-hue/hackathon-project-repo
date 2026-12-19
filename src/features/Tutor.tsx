@@ -28,7 +28,7 @@ async function callByok(
   history: TutorMessage[], userText: string, eli5: boolean,
 ): Promise<string> {
   // Never send the API key to a plaintext-HTTP or credentialed URL — the
-  // caller catches this and falls back to the offline tutor.
+  // caller catches this and falls back to the built-in tutor.
   if (!isSafeApiBaseUrl(baseUrl)) throw new Error("Unsafe AI provider URL");
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
@@ -180,8 +180,8 @@ export function Tutor({ seedPrompt, seedNonce }: { seedPrompt?: string; seedNonc
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", justifyContent: "space-between", paddingBottom: 8 }}>
         <p className="small">
           {ai.mode === "byok" && ai.apiKey
-            ? <>Connected to your AI provider (<span className="mono">{ai.model}</span>). If it fails, Studium answers offline instead.</>
-            : <>Offline tutor — works with no internet, never invents facts it doesn't know.</>}
+            ? <>Connected to your AI provider (<span className="mono">{ai.model}</span>). If it fails, Studium falls back to the built-in tutor.</>
+            : <>Built-in tutor — no key needed, never invents facts it doesn't know.</>}
         </p>
         <span className="toggle-row" style={{ minHeight: 36 }}>
           <span className="small" style={{ fontWeight: 600 }}>Explain simply (ELI5)</span>
@@ -216,7 +216,7 @@ export function Tutor({ seedPrompt, seedNonce }: { seedPrompt?: string; seedNonc
               <div className="msg-ai-avatar">S</div>
               <div style={{ minWidth: 0 }}>
                 <p className="msg-ai">{m.content}</p>
-                <p className="msg-meta">{m.source === "byok" ? `your AI · ${ai.model}` : "offline tutor"}{m.intent ? ` · ${m.intent}` : ""}</p>
+                <p className="msg-meta">{m.source === "byok" ? `your AI · ${ai.model}` : "built-in tutor"}{m.intent ? ` · ${m.intent}` : ""}</p>
               </div>
             </div>
           ),

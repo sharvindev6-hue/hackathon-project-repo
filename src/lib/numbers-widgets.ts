@@ -1,5 +1,5 @@
 /**
- * numbers-widgets — pure helpers for Marco's numbers widgets
+ * numbers-widgets — pure helpers for the numbers widgets
  * (number-line, integer-chips, fraction-bars, percent-bar, place-value).
  *
  * Framework-free and side-effect-free, like widgetkit.ts. Conventions:

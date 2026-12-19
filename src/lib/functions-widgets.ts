@@ -1,5 +1,5 @@
 /**
- * functions-widgets — pure helpers for Lena's functions widgets
+ * functions-widgets — pure helpers for the functions widgets
  * (function-grapher, algebra-balance, rate-secant).
  *
  * Framework-free and side-effect-free, like widgetkit.ts. Plain evaluation

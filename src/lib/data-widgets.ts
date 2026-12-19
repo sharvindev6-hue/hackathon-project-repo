@@ -1,5 +1,5 @@
 /**
- * data-widgets — pure helpers for Anita's data widgets
+ * data-widgets — pure helpers for the data widgets
  * (spinner, bar-chart-builder, box-plot; VISUAL-MATH §1 catalog slice).
  *
  * Framework-free and side-effect-free, like widgetkit.ts / numbers-widgets.ts.

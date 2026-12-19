@@ -9,7 +9,7 @@ import { addDays, diffDays, todayDateOnly } from "./dates";
  * randomness is consulted except inside the default id generator, which
  * follows the same pattern as `plan.ts` (`buildStudyPlan`).
  *
- * Interpretation choices (CEO sign-off items, documented here):
+ * Interpretation choices (documented here):
  * - Study-day spread: 7-day blocks anchored at `startDate`. For N study
  *   days/week the study offsets within each block are floor(i * 7 / N)
  *   for i = 0..N-1 (N=6 -> offsets 0-5, N=3 -> 0,2,4, N=1 -> 0), so the

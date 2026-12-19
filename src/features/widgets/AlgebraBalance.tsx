@@ -1,5 +1,5 @@
 /**
- * AlgebraBalance — Lena's algebra-balance widget (VISUAL-MATH §1, §4).
+ * AlgebraBalance — the algebra-balance widget (VISUAL-MATH §1, §4).
  *
  * Target mode: the goal equation 3x + 4 = 19 is preset. Every x-box weighs
  * the same unknown x, so the goal's solution (x = 5, from solveLinear)
@@ -10,7 +10,7 @@
  * change, no inline transition, so reduced-motion users already get the
  * jump-cut the media query in widgets.css prescribes).
  *
- * Marco's integrator rules: the shell grades only its own answers, so
+ * Shell grading rules: the shell grades only its own answers, so
  * reaching "Balanced!" here is feedback only — the graded check is a
  * self-contained numeric solve (2x + 3 = 11) with a bare ASCII answer.
  */

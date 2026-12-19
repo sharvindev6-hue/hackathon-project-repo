@@ -1,5 +1,5 @@
 /**
- * NumberLine + IntegerChips — Marco's numbers widgets (VISUAL-MATH §1, §4).
+ * NumberLine + IntegerChips — the numbers widgets (VISUAL-MATH §1, §4).
  *
  * NumberLine: draggable marker on a −10..10 axis with jump arrows from 0,
  * so "farther from zero" becomes a counted distance, not a sign rule.

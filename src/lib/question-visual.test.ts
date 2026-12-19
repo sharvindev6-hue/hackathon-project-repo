@@ -6,8 +6,7 @@ import { WIDGET_TOPICS, widgetForTopic } from "./widget-map";
 /**
  * Contract C1 resolver coverage (scoped per assignment): every question
  * whose topicId is in `WIDGET_TOPICS` resolves non-null. The full
- * every-mathematics-question gate (67/67, incl. the C2 static-9 topics once
- * Ben Osei lands them in the registry) is Wave 2 QA — this assertion widens
+ * every-mathematics-question gate (incl. the C2 static-9 topics) — this assertion widens
  * automatically as `WIDGET_TOPICS` grows, because it reads the live registry.
  */
 describe("resolveQuestionVisual", () => {

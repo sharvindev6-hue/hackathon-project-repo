@@ -1,5 +1,5 @@
 /**
- * FractionBars — Marco's fraction widget (VISUAL-MATH §1, §4).
+ * FractionBars — the fraction widget (VISUAL-MATH §1, §4).
  *
  * Top bar is the fixed teal target (3/4, hatched so coverage never rides
  * on colour alone). The bottom bar is the student's: a denominator

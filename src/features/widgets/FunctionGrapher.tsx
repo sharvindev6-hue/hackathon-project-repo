@@ -1,5 +1,5 @@
 /**
- * FunctionGrapher — Lena's function-grapher widget (VISUAL-MATH §1, §4).
+ * FunctionGrapher — the function-grapher widget (VISUAL-MATH §1, §4).
  *
  * One grapher, two families, switched by the mode toggle:
  * - Linear: y = mx + b (m -3..3 step 0.5, b -5..5)
@@ -10,7 +10,7 @@
  * always re-derived — and every slider/toggle lives beside the check, so
  * the student can explore the fresh question's shape before answering.
  *
- * Marco's integrator rules: the shell grades only its own answers, so the
+ * Shell grading rules: the shell grades only its own answers, so the
  * check is a self-contained numeric question (fresh numbers, bare ASCII
  * answer, "type just the number"). Each family gets its OWN shell, and
  * both stay mounted (the inactive one hidden): switching family flips

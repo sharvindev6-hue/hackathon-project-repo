@@ -10,8 +10,8 @@
  * Predict: "If the radius doubles, area doubles or quadruples?"
  * Check: r = 3 area, numeric. Kit note: WidgetShell grades numeric
  * answers with an exact 1e-9 match and has no tolerance setting, so
- * the question pins the answer to 2 decimal places ("28.27") — flagged
- * for the CEO; a shell tolerance option would let students type 28.27,
+ * the question pins the answer to 2 decimal places ("28.27") — a shell
+ * tolerance option would let students type 28.27,
  * 28.274… or 9π interchangeably.
  */
 import { useState, type CSSProperties } from "react";

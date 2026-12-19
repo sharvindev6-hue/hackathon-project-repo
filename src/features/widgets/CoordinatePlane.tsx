@@ -10,7 +10,7 @@
  * shell-graded option twin of "move the point to (2, −5)" — students can
  * still move Point A to (2, −5) beside the options during the check
  * phase, because the shell keeps the canvas live there. (Same pattern
- * as Marco's NumberLine; flagged for the CEO in the Kenji report.)
+ * as NumberLine.)
  */
 import { useState, type CSSProperties } from "react";
 import { WidgetShell } from "./WidgetShell";

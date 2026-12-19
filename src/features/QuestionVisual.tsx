@@ -16,7 +16,7 @@
  *
  * State resets per question: the parent (`Quiz.tsx`) keys this component by
  * `question.id`, and an inner component keyed by question+topic remounts
- * panel/badge state defensively (CEO integration fix, no effect).
+ * panel/badge state defensively (integration fix, no effect).
  *
  * Non-mathematics / unknown topics resolve to null and render nothing.
  *

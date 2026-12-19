@@ -51,7 +51,7 @@ const normaliseStem = (prompt: string): string =>
 
 describe("math topic counts per grade (real catalogue)", () => {
   it("matches the verified actual counts and totals 74 math topics", () => {
-    // Verified by running against the catalogue; matches MATH-PATHWAY.md totals
+    // Verified by running against the catalogue; matches the pathway registry totals
     // for the expansion (215 topics overall is asserted in ontario.test.ts).
     const expectedPerGrade: Record<number, number> = {
       7: 10,
@@ -162,7 +162,7 @@ describe("per-math-topic content floors", () => {
     }
   });
 
-  // Round-2 expansion (June Park) gave the two §3.2 monocultures numeric
+  // Round-2 expansion gave the two §3.2 monocultures numeric
   // items, so the exception set is now empty and the floor applies to all.
   const KNOWN_NO_NUMERIC: string[] = [];
 
@@ -212,8 +212,8 @@ describe("per-math-topic content floors", () => {
   });
 });
 
-describe("MATH-PATHWAY.md §1 registry fidelity (31 topics)", () => {
-  // Hardcoded from MATH-PATHWAY.md §1: [id, grade, course prefix].
+describe("maths pathway registry fidelity (31 topics)", () => {
+  // Hardcoded registry: [id, grade, course prefix].
   // Grade 7/8 rows match the "Grade N Mathematics" course-title pattern;
   // senior rows match the course-code prefix ("CODE - ...").
   const REGISTRY: ReadonlyArray<readonly [string, number, string]> = [

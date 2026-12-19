@@ -1,5 +1,5 @@
 /**
- * BoxPlotExplorer — Anita's box-plot widget (VISUAL-MATH §1 box-plot).
+ * BoxPlotExplorer — the box-plot widget (VISUAL-MATH §1 box-plot).
  *
  * A five-number summary (min, Q1, median, Q3, max) on a 0–100 number
  * line. Each handle is a draggable amber point AND a stepper; moving a
