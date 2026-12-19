@@ -1,7 +1,7 @@
 {
   "name": "Studium",
   "short_name": "Studium",
-  "description": "Study calmly. Remember deeply. Ontario Grades 7-12 lessons, quizzes and spaced repetition — offline-first.",
+  "description": "Study calmly. Remember deeply. Ontario Grades 7-12 lessons, quizzes and spaced repetition.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

@@ -20,11 +20,11 @@ Deadline Dec 17, 11:45 PM PST · Innovation 20 · Impact 25 · Technical 25 · D
 - [ ] Whole Ontario Grades 7–12, six subjects, free, no account/key/install to start; first value in <1 minute
       → onboarding overlay; `SYLLABUS.md` (course map by grade)
 - [ ] Library depth: **231 topics · 861 questions · 462 seed flashcards**, incl. pathways BIO3U/SCH3U/MDM4U/MCV4U
-      → `src/data/curriculum.ts` assembly (`TOPICS` = 24 starter + 191 syllabus entries)
+      → `src/data/curriculum.ts` assembly (`TOPICS` = 24 starter + 207 syllabus entries)
 - [ ] Mathematics Grades 7–12 pathway: **74 maths topics across 15 Ontario course routes** (Grade 7, Grade 8, MTH1W, MPM2D, MFM2P, MCR3U, MCF3M, MBF3C, MEL3E, MHF4U, MCV4U, MCT4C, MAP4C, MEL4E, MDM4U); the 36 original maths topics expanded to 5 questions each (Target-A 2/2/1 difficulty mix) and 38 new pathway topics added at 3 questions each — including Financial Literacy and Coding (G7–9) and Modelling capstones
-      → `src/data/math-junior.ts` (16) + `src/data/math-senior.ts` (15); course-coverage test in `src/lib/math-integrity.test.ts`
+      → `src/data/math-junior.ts` (19) + `src/data/math-senior.ts` (19); course-coverage test in `src/lib/math-integrity.test.ts`
 - [ ] Maths route map, not just a list: **Math Path** view shows the shared G7–9 foundation splitting into university vs applied/college/workplace routes, per-course progress, tap-topic → lesson, and a "Your next step" card
-      → sidebar Σ **Math Path**; `src/features/MathPathway.tsx`
+      → *Learn → Math course routes*; `src/features/MathPathway.tsx`
 - [ ] Runs on school Chromebooks straight from the deployed URL — nothing to install, no account, no key to start
       → onboarding overlay; `public/manifest.webmanifest`, `public/sw.js`
 - [ ] A dated plan, not just content: prerequisite order, reviews +3/+7/+14, mock test before target date
@@ -40,7 +40,7 @@ Deadline Dec 17, 11:45 PM PST · Innovation 20 · Impact 25 · Technical 25 · D
       → `src/store.ts`; `src/lib/store.test.ts`
 - [ ] Installable PWA shell: manifest + service worker with cache versioning,
       production-only registration → `public/manifest.webmanifest`, `public/sw.js`
-- [ ] Graph-integrity tests for the full prerequisite graph: every prereq resolves, no self-prereqs, acyclic (topological sort covers all 231 topics), per-grade order respects prereqs, no permanently-locked topic in any grade's path, and the 38-topic pathway registry matches grade + course prefix exactly (incl. never `MFM2D`)
+- [ ] Graph-integrity tests for the full prerequisite graph: every prereq resolves, no self-prereqs, acyclic (topological sort covers all 231 topics), per-grade order respects prereqs, no permanently-locked topic in any grade's path, and the pathway registry topics match grade + course prefix exactly (incl. never `MFM2D`)
       → `src/lib/math-integrity.test.ts`, `src/lib/mathpath.test.ts`, `src/data/ontario.test.ts`
 - [ ] Difficulty recalibration so weighted placement scoring is meaningful: original maths topics expanded to 5 questions each at a 2/2/1 mix across difficulties 1/2/3; placement records the *actual* difficulty served and weights by it (a harder adaptive path is worth more)
       → `src/lib/placement.ts` (`weightedAccuracy`), `src/lib/placement.test.ts`; spec in `MATH-ASSESSMENT.md`

@@ -38,7 +38,7 @@ the step, then a mastery check proves it stuck.
 
 ![Learning path](screenshots/04-path.png)
 
-There's also a Math Lab — a free-explore playground with 30+ interactive widgets (number lines,
+There's also a Math Lab — a free-explore playground with 18 interactive widgets (number lines,
 graph manipulators, fraction bars, angle builders…) where you predict first, then play.
 
 ![Math Lab](screenshots/05-math-lab.png)

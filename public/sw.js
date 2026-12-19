@@ -1,6 +1,6 @@
-// Studium service worker — app-shell caching for reliable offline use.
+// Studium service worker — app-shell caching.
 // Bump CACHE_VERSION whenever this file changes so old caches are dropped
-// on activate (see OFFLINE.md).
+// on activate.
 const CACHE_VERSION = "v2";
 const CACHE_NAME = `studium-${CACHE_VERSION}`;
 const INDEX_URL = new URL("./index.html", self.location.href).href;
@@ -91,7 +91,7 @@ self.addEventListener("fetch", (event) => {
           } catch {
             // Ignore cache-read failures and surface the network error below.
           }
-          throw new Error("Offline and no cached app shell available");
+          throw new Error("Network failed and no cached app shell available");
         }
       })(),
     );
