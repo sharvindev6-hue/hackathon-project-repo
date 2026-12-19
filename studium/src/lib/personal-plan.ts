@@ -1,4 +1,5 @@
 import type { PlanBlock, Profile, StudyGoal, Topic } from "../types";
+import { reviewOffsets } from "./plan";
 import { addDays, diffDays, todayDateOnly } from "./dates";
 
 /**
@@ -83,18 +84,6 @@ function studyOffsets(daysPerWeek: number): number[] {
   return Array.from({ length: daysPerWeek }, (_, i) => Math.floor((i * 7) / daysPerWeek));
 }
 
-/** Legacy review offsets by mastery — mirrors reviewOffsets() in plan.ts. */
-function reviewOffsets(
-  mastery: ReadonlyMap<string, { probability: number }> | undefined,
-  topicId: string,
-): number[] {
-  const p = sanitizeProbability(mastery?.get(topicId)?.probability);
-  if (p === undefined) return [3, 7, 14];
-  if (p < 0.4) return [1, 3, 7];
-  if (p < 0.65) return [3, 7, 14];
-  return [7, 14, 30];
-}
-
 const WEAK_STOPWORDS = new Set([
   "a", "an", "the", "and", "with", "to", "of", "in", "on", "is", "are",
   "feel", "feels", "hard", "very", "really", "just", "struggle", "struggles",
@@ -114,9 +103,9 @@ function weakMatchedIds(topics: Topic[], weakTopics: string | undefined): Set<st
   const text = (weakTopics ?? "").trim();
   if (!text) return matched;
   const phrases = text
-    .split(/[,;\/\n]+/)
+    .split(/[,;/\n]+/)
     .flatMap((part) => part.split(/\s+and\s+/i))
-    .map((p) => p.trim().replace(/^[\"']|[\"'.]+$/g, "").trim().toLowerCase())
+    .map((p) => p.trim().replace(/^["']|["'.]+$/g, "").trim().toLowerCase())
     .filter((p) => p.length >= 3);
   const fieldsById = new Map(topics.map((t) => [t.id, weakFields(t)]));
   for (const phrase of phrases) {

@@ -37,10 +37,7 @@
  * is absent or corrupt it is rebuilt by replaying the attempt history
  * (`buildLearnerModel`), which is also how existing students migrate.
  */
-import type { Question, QuizAttempt, Topic } from "../types";
-
-/** Difficulty bands already used across Studium (Question.difficulty). */
-export type Difficulty = 1 | 2 | 3;
+import type { Difficulty, Question, QuizAttempt, Topic } from "../types";
 
 /** Item difficulty on the logit scale: d1 easier than even odds, d3 harder. */
 export const DIFFICULTY_LOGIT: Record<Difficulty, number> = { 1: -0.9, 2: 0, 3: 0.9 };

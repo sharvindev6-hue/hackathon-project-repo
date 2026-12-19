@@ -3,6 +3,7 @@ import { useStudium, uid } from "../store";
 import { replyOffline, type TutorReply } from "../lib/tutor";
 import { searchTopics } from "../data/curriculum";
 import { todayDateOnly } from "../lib/dates";
+import { isDueCard } from "../lib/sm2";
 import { isSafeApiBaseUrl } from "../lib/urlSecurity";
 import type { TutorMessage } from "../types";
 import { IconSend } from "../components/icons";
@@ -77,7 +78,7 @@ export function Tutor({ seedPrompt, seedNonce }: { seedPrompt?: string; seedNonc
 
   const dueCards = useMemo(() => {
     const today = todayDateOnly();
-    return cards.filter((c) => c.dueDate === null || c.dueDate <= today).map((c) => ({ front: c.front, back: c.back }));
+    return cards.filter((c) => isDueCard(c, today)).map((c) => ({ front: c.front, back: c.back }));
   }, [cards]);
 
   useEffect(() => {

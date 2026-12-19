@@ -3,7 +3,6 @@ import { SUBJECTS, questionsForTopic, topicsForGrade } from "../data/curriculum"
 import {
   adaptiveDifficultyForSecondItem,
   buildPlacementPlan,
-  clampDifficulty,
   earnedWeight,
   orderedPlacementSlots,
   pickQuestionAtDifficulty,
@@ -17,6 +16,7 @@ import {
   type Rng,
 } from "./placement";
 import type { Question, Topic } from "../types";
+import { clampDifficulty } from "./learner-model";
 
 /** Deterministic seeded rng (mulberry32) so sampling tests never flake. */
 function mulberry32(seed: number): Rng {

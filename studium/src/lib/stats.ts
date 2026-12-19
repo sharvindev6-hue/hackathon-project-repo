@@ -1,5 +1,6 @@
 import type { DateOnly, QuizAttempt, StudyCard } from "../types";
 import { addDays, diffDays, mondayOf, toDateOnly } from "./dates";
+import { isDueCard } from "./sm2";
 
 export interface StreakInfo {
   current: number;
@@ -68,7 +69,7 @@ export function subjectStats(
   for (const c of cards) {
     const s = ensure(c.subjectId);
     s.totalCards++;
-    if (c.dueDate === null || c.dueDate <= today) s.dueCards++;
+    if (isDueCard(c, today)) s.dueCards++;
     if (c.repetitions >= 2) s.masteredCards++;
   }
   for (const a of attempts) {

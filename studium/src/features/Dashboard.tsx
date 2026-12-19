@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useStudium } from "../store";
 import { SUBJECTS, TOPICS, orderSyllabusTopics, topicById } from "../data/curriculum";
 import { formatDate, todayDateOnly } from "../lib/dates";
 import { deriveStreak, subjectStats } from "../lib/stats";
+import { isDueCard } from "../lib/sm2";
 import { recommendations } from "../lib/insights";
 import type { NavOpts, ViewName } from "../types";
 import { profileGrade } from "../types";
@@ -42,13 +43,13 @@ export function Dashboard({ go }: { go: (v: ViewName, opts?: NavOpts) => void })
     gradeTopicsOrdered: gradeTopics,
     attempts,
     mastered: new Set(progress.topicsMastered),
-    dueReviewTopicIds: [...new Set(cards.filter((c) => c.dueDate === null || c.dueDate <= today).map((c) => c.topicId))],
+    dueReviewTopicIds: [...new Set(cards.filter((c) => isDueCard(c, today)).map((c) => c.topicId))],
     byId: topicById,
     learnerModel,
   }), [gradeTopics, attempts, progress.topicsMastered, cards, today, learnerModel]);
 
   const dueTotal = useMemo(
-    () => cards.filter((c) => c.dueDate === null || c.dueDate <= today).length,
+    () => cards.filter((c) => isDueCard(c, today)).length,
     [cards, today],
   );
 
@@ -64,7 +65,13 @@ export function Dashboard({ go }: { go: (v: ViewName, opts?: NavOpts) => void })
     return bestId ? SUBJECTS.find((s) => s.id === bestId) : undefined;
   }, [stats]);
 
-  const hour = new Date().getHours();
+  // Greeting hour refreshes every minute (Dashboard stays mounted all
+  // session, so a mount-only snapshot would go stale across noon/midnight).
+  const [hour, setHour] = useState(() => new Date().getHours());
+  useEffect(() => {
+    const id = window.setInterval(() => setHour(new Date().getHours()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const firstName = profile.name.trim().split(/\s+/)[0] || "there";
 

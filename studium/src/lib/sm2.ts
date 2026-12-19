@@ -28,6 +28,11 @@ function passingInterval(card: CardSlice): number {
   return Math.min(365, Math.max(1, Math.round(card.interval * card.ease)));
 }
 
+/** True when a card is due today: never reviewed (null) or due on/before `today`. */
+export function isDueCard(card: Pick<StudyCard, "dueDate">, today: DateOnly): boolean {
+  return card.dueDate === null || card.dueDate <= today;
+}
+
 export function reviewCard(
   card: CardSlice,
   grade: Grade,

@@ -45,13 +45,15 @@ export interface BuildPlanInput {
   mastery?: ReadonlyMap<string, PlanMastery>;
 }
 
-/** Review offsets (days) by current mastery probability. */
-function reviewOffsets(mastery: ReadonlyMap<string, PlanMastery> | undefined, topicId: string): number[] {
-  const m = mastery?.get(topicId);
-  if (!m) return [3, 7, 14];
-  if (m.probability < 0.4) return [1, 3, 7];
-  if (m.probability < 0.65) return [3, 7, 14];
-  if (m.probability < 0.8) return [7, 14, 30];
+/** Review offsets (days) by current mastery probability. Shared spacing owner. */
+export function reviewOffsets(mastery: ReadonlyMap<string, PlanMastery> | undefined, topicId: string): number[] {
+  const raw = mastery?.get(topicId)?.probability;
+  // Untrusted input: non-finite/non-number means unknown mastery -> default
+  // spacing (never the maximum spacing that NaN comparisons would fall into).
+  if (typeof raw !== "number" || !Number.isFinite(raw)) return [3, 7, 14];
+  const p = Math.min(1, Math.max(0, raw));
+  if (p < 0.4) return [1, 3, 7];
+  if (p < 0.65) return [3, 7, 14];
   return [7, 14, 30];
 }
 

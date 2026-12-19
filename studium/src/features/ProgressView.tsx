@@ -3,6 +3,7 @@ import { useStudium } from "../store";
 import { ONTARIO_GRADES, SUBJECTS, TOPICS, topicById, topicsForGrade } from "../data/curriculum";
 import { addDays, todayDateOnly } from "../lib/dates";
 import { deriveStreak, heatmapDays, subjectStats } from "../lib/stats";
+import { isDueCard } from "../lib/sm2";
 import { awardsFor, troubleSpots } from "../lib/insights";
 import { MASTERY_LABEL, summarizeLearner, topicMap } from "../lib/learner-model";
 import type { NavOpts, ViewName } from "../types";
@@ -18,7 +19,7 @@ export function ProgressView({ go }: { go?: (v: ViewName, opts?: NavOpts) => voi
   const stats = useMemo(() => subjectStats(cards, attempts, today), [cards, attempts, today]);
   const heat = useMemo(() => heatmapDays(progress.studyDates, 12, today), [progress.studyDates, today]);
 
-  const dueTotal = cards.filter((c) => c.dueDate === null || c.dueDate <= today).length;
+  const dueTotal = cards.filter((c) => isDueCard(c, today)).length;
   const accuracy = progress.quizAnswered ? Math.round((progress.quizCorrect / progress.quizAnswered) * 100) : null;
 
   const last7 = useMemo(() => {

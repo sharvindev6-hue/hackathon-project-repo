@@ -3,6 +3,7 @@ import { useStudium } from "./store";
 import { TOPICS } from "./data/curriculum";
 import { todayDateOnly } from "./lib/dates";
 import { deriveStreak } from "./lib/stats";
+import { isDueCard } from "./lib/sm2";
 import type { NavOpts, ViewName } from "./types";
 import { profileGrade } from "./types";
 import { courseShortLabel, provinceName } from "./lib/personalization";
@@ -81,7 +82,7 @@ export default function App() {
 
   const dueCount = useMemo(() => {
     const t = todayDateOnly();
-    return cards.filter((c) => c.dueDate === null || c.dueDate <= t).length;
+    return cards.filter((c) => isDueCard(c, t)).length;
   }, [cards]);
 
   const go = (v: ViewName, opts?: NavOpts) => {

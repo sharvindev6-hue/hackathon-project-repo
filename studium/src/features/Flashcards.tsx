@@ -3,7 +3,8 @@ import type { FormEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
 import "./study-tools.css";
 import { SUBJECTS, TOPICS } from "../data/curriculum";
 import type { Grade, StudyCard } from "../types";
-import { previewLabel } from "../lib/sm2";
+import { isDueCard, previewLabel } from "../lib/sm2";
+import { todayDateOnly } from "../lib/dates";
 
 type GradeCounts = Record<Grade, number>;
 
@@ -29,14 +30,6 @@ const SR_ONLY_STYLE = {
   whiteSpace: "nowrap",
   border: 0,
 } as const;
-
-function todayLocalISO(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
 
 function shuffle<T>(items: T[]): T[] {
   const result = [...items];
@@ -95,9 +88,9 @@ export function Flashcards(props: {
   const [formError, setFormError] = useState("");
   const [formSuccess, setFormSuccess] = useState("");
 
-  const today = todayLocalISO();
+  const today = todayDateOnly();
   const eligibleCount = cards.filter(
-    (c) => c.dueDate === null || c.dueDate <= today,
+    (c) => isDueCard(c, today),
   ).length;
 
   // Session queue: new cards first, then due cards, each group shuffled.
@@ -105,7 +98,7 @@ export function Flashcards(props: {
   // updates due dates as cards are graded; bump the nonce for a new session.
   const queue = useMemo<StudyCard[]>(() => {
     const eligible = cards.filter(
-      (c) => c.dueDate === null || c.dueDate <= todayLocalISO(),
+      (c) => isDueCard(c, today),
     );
     const fresh = eligible.filter((c) => c.dueDate === null);
     const due = eligible.filter((c) => c.dueDate !== null);
@@ -118,16 +111,19 @@ export function Flashcards(props: {
 
   // If cards arrive after mount, start a session from them (only before any
   // card has been seen in this session, so mid-session resets can't happen).
-  useEffect(() => {
-    if (
-      queue.length === 0 &&
-      eligibleCount > 0 &&
-      index === 0 &&
-      reviewedTotal === 0
-    ) {
-      setSessionNonce((n) => n + 1);
-    }
-  }, [queue.length, eligibleCount, index, reviewedTotal]);
+  // Render-phase adjust keyed by eligibleCount: bumps once per distinct
+  // arrival count, then the rebuilt queue is non-empty and this is inert.
+  const [handledEligibleCount, setHandledEligibleCount] = useState<number | null>(null);
+  if (
+    queue.length === 0 &&
+    eligibleCount > 0 &&
+    index === 0 &&
+    reviewedTotal === 0 &&
+    handledEligibleCount !== eligibleCount
+  ) {
+    setHandledEligibleCount(eligibleCount);
+    setSessionNonce((n) => n + 1);
+  }
 
   const current: StudyCard | null = queue[index] ?? null;
   const done = queue.length > 0 && index >= queue.length;

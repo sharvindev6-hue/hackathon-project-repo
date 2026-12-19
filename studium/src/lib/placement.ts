@@ -11,12 +11,11 @@
  * by difficulty so a harder adaptive path is worth more than an easier one.
  */
 import { SUBJECTS } from "../data/curriculum";
-import type { Question, Topic } from "../types";
+import type { Difficulty, Question, Topic } from "../types";
+import { clampDifficulty } from "./learner-model";
 
 /** Random source returning values in [0, 1), like `Math.random`. */
 export type Rng = () => number;
-
-export type Difficulty = Question["difficulty"]; // 1 | 2 | 3
 
 /** Which of a subject's two placement items this is. */
 export type PlacementItemSlot = "A" | "B";
@@ -114,13 +113,6 @@ export function samplePlacementTopics(topics: readonly Topic[], rng: Rng = Math.
     sampled.push(...sampleTwoForSubject(subjectTopics, rng));
   }
   return sampled;
-}
-
-/** Clamp any number to a valid 1..3 difficulty band (non-finite -> 2). */
-export function clampDifficulty(value: number): Difficulty {
-  if (!Number.isFinite(value)) return 2;
-  const clamped = Math.min(3, Math.max(1, Math.round(value)));
-  return clamped === 1 ? 1 : clamped === 3 ? 3 : 2;
 }
 
 /**

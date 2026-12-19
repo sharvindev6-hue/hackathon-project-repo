@@ -3,6 +3,9 @@
 export type Grade = "again" | "hard" | "good" | "easy";
 export type DateOnly = string; // "YYYY-MM-DD" local
 
+/** Question difficulty band (shared by placement + learner model). */
+export type Difficulty = 1 | 2 | 3;
+
 export interface StudyCard {
   id: string;
   subjectId: string;
@@ -30,7 +33,7 @@ export interface Question {
   options?: string[]; // for mcq, includes correct answer (UI shuffles)
   answer: string;
   explanation: string;
-  difficulty: 1 | 2 | 3;
+  difficulty: Difficulty;
 }
 
 export interface Topic {
