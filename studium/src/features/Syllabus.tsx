@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useStudium } from "../store";
 import {
   ONTARIO_GRADES, SUBJECTS, courseTitle, topicById, topicsForGrade,
@@ -10,12 +10,19 @@ import { IconArrow, IconCheck } from "../components/icons";
 export function SyllabusView({ go }: { go: (v: ViewName, opts?: NavOpts) => void }) {
   const profile = useStudium((s) => s.profile);
   const masteredList = useStudium((s) => s.progress.topicsMastered);
-  const [grade, setGrade] = useState(() => profileGrade(profile));
   const [subjectId, setSubjectId] = useState<string>("all");
   const [expanded, setExpanded] = useState<string | null>(null);
-  // Follow the profile grade (onboarding/Settings) until the student browses elsewhere.
+  // Follow the profile grade (onboarding/Settings) until the student browses
+  // elsewhere; a profile-grade change clears the browse override.
+  // Render-phase adjust keyed by currentGrade (views stay mounted).
   const currentGrade = profileGrade(profile);
-  useEffect(() => { setGrade(currentGrade); }, [currentGrade]);
+  const [gradeOverride, setGradeOverride] = useState<number | null>(null);
+  const [prevCurrentGrade, setPrevCurrentGrade] = useState(currentGrade);
+  if (currentGrade !== prevCurrentGrade) {
+    setPrevCurrentGrade(currentGrade);
+    setGradeOverride(null);
+  }
+  const grade = gradeOverride ?? currentGrade;
 
   const mastered = useMemo(() => new Set(masteredList), [masteredList]);
   const subjects = useMemo(() => {
@@ -76,7 +83,7 @@ export function SyllabusView({ go }: { go: (v: ViewName, opts?: NavOpts) => void
               key={g}
               className={`chip ${grade === g ? "selected" : ""}`}
               aria-pressed={grade === g}
-              onClick={() => { setGrade(g); setExpanded(null); }}
+              onClick={() => { setGradeOverride(g); setExpanded(null); }}
             >
               Grade {g}
             </button>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useStudium } from "../store";
 import { ONTARIO_GRADES, SUBJECTS } from "../data/curriculum";
 import {
@@ -98,7 +98,11 @@ export function Onboarding({ onFinish }: { onFinish?: (takePlacement: boolean) =
   const [takePlacement, setTakePlacement] = useState(false);
 
   // Keep one chosen course per picked subject, defaulting sensibly.
-  useEffect(() => {
+  // Render-phase adjust keyed by grade+subjects (no effect fix-up).
+  const courseSyncKey = `${grade}:${subjects.join("|")}`;
+  const [prevCourseSyncKey, setPrevCourseSyncKey] = useState(courseSyncKey);
+  if (courseSyncKey !== prevCourseSyncKey) {
+    setPrevCourseSyncKey(courseSyncKey);
     setCourseBySubject((prev) => {
       const next: Record<string, string> = {};
       for (const sid of subjects) {
@@ -115,7 +119,7 @@ export function Onboarding({ onFinish }: { onFinish?: (takePlacement: boolean) =
       }
       return next;
     });
-  }, [grade, subjects]);
+  }
 
   const toggleSubject = (id: string) =>
     setSubjects((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));

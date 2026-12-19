@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useStudium } from "../store";
 import {
   ONTARIO_GRADES, SUBJECTS, courseTitle, topicById, topicsForGrade,
@@ -102,10 +102,18 @@ function LeagueCard() {
 export function PathView({ go }: { go: (v: ViewName, opts?: NavOpts) => void }) {
   const profile = useStudium((s) => s.profile);
   const progress = useStudium((s) => s.progress);
-  const [grade, setGrade] = useState(() => profileGrade(profile));
   const [lockedHint, setLockedHint] = useState<string | null>(null);
+  // Follow the profile grade until the student browses another grade here;
+  // a profile-grade change (Settings/onboarding) clears the browse override.
+  // Render-phase adjust keyed by currentGrade (views stay mounted).
   const currentGrade = profileGrade(profile);
-  useEffect(() => { setGrade(currentGrade); }, [currentGrade]);
+  const [gradeOverride, setGradeOverride] = useState<number | null>(null);
+  const [prevCurrentGrade, setPrevCurrentGrade] = useState(currentGrade);
+  if (currentGrade !== prevCurrentGrade) {
+    setPrevCurrentGrade(currentGrade);
+    setGradeOverride(null);
+  }
+  const grade = gradeOverride ?? currentGrade;
 
   const today = todayDateOnly();
   const streak = useMemo(() => deriveStreak(progress.studyDates, today), [progress.studyDates, today]);
@@ -211,7 +219,7 @@ export function PathView({ go }: { go: (v: ViewName, opts?: NavOpts) => void }) 
               key={g}
               className={`chip ${grade === g ? "selected" : ""}`}
               aria-pressed={grade === g}
-              onClick={() => { setGrade(g); setLockedHint(null); }}
+              onClick={() => { setGradeOverride(g); setLockedHint(null); }}
             >
               Grade {g}
             </button>
