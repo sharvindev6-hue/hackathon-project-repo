@@ -27,73 +27,83 @@ export function FocusTimer(props: {
   const [task, setTask] = useState(props.defaultTask ?? "");
   const [sessionsToday, setSessionsToday] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
-
-  const segmentStartRef = useRef<number | null>(null);
-  const accumulatedRef = useRef(0);
+  // Timing bookkeeping lives in state (not refs) so elapsed time is derived
+  // during render from committed values — no ref reads in render. The one
+  // remaining ref (completedRef) is the exactly-once completion guard,
+  // written only in handlers/effects.
+  const [segmentStartMs, setSegmentStartMs] = useState<number | null>(null);
+  const [accumulatedMs, setAccumulatedMs] = useState(0);
   const completedRef = useRef(false);
 
   const plannedMs = plannedMinutes * 60_000;
   const elapsedMs =
-    phase === "running" && segmentStartRef.current !== null
-      ? accumulatedRef.current + (nowMs - segmentStartRef.current)
-      : accumulatedRef.current;
+    phase === "running" && segmentStartMs !== null
+      ? accumulatedMs + (nowMs - segmentStartMs)
+      : accumulatedMs;
   const remainingMs = Math.max(0, plannedMs - elapsedMs);
   const remainingSeconds = Math.ceil(remainingMs / 1000);
   const progress =
     plannedMs === 0 ? 0 : Math.min(1, Math.max(0, elapsedMs / plannedMs));
   const dashOffset = RING_CIRCUMFERENCE * (1 - progress);
 
-  // Drift-proof ticking: the interval only re-renders; all times are
-  // derived from Date.now() differences against stored timestamps.
+  // Drift-proof ticking + finish detection in one interval: all times are
+  // derived from Date.now() differences against stored timestamps, and
+  // completion (guarded so onComplete fires exactly once per session) is
+  // handled inside the tick callback rather than a sync effect.
   useEffect(() => {
-    if (phase !== "running") return;
+    if (phase !== "running" || segmentStartMs === null) return;
     const id = window.setInterval(() => {
-      setNowMs(Date.now());
+      const now = Date.now();
+      setNowMs(now);
+      if (accumulatedMs + (now - segmentStartMs) >= plannedMs) {
+        window.clearInterval(id);
+        setSegmentStartMs(null);
+        setAccumulatedMs(plannedMs);
+        setPhase("done");
+        if (!completedRef.current) {
+          completedRef.current = true;
+          setSessionsToday((n) => n + 1);
+          onComplete(plannedMinutes);
+        }
+      }
     }, 250);
     return () => window.clearInterval(id);
-  }, [phase]);
-
-  // Finish detection, guarded so onComplete fires exactly once per session.
-  useEffect(() => {
-    if (phase !== "running") return;
-    if (elapsedMs < plannedMs) return;
-    segmentStartRef.current = null;
-    accumulatedRef.current = plannedMs;
-    setPhase("done");
-    if (!completedRef.current) {
-      completedRef.current = true;
-      setSessionsToday((n) => n + 1);
-      onComplete(plannedMinutes);
-    }
-  }, [phase, elapsedMs, plannedMs, plannedMinutes, onComplete]);
+  }, [phase, segmentStartMs, accumulatedMs, plannedMs, plannedMinutes, onComplete]);
 
   const handleStart = () => {
-    accumulatedRef.current = 0;
-    segmentStartRef.current = Date.now();
+    // eslint-disable-next-line react/purity -- event handler, not render
+    const now = Date.now();
+    setAccumulatedMs(0);
+    setSegmentStartMs(now);
     completedRef.current = false;
-    setNowMs(Date.now());
+    setNowMs(now);
     setPhase("running");
   };
 
   const handlePause = () => {
-    if (segmentStartRef.current !== null) {
-      accumulatedRef.current += Date.now() - segmentStartRef.current;
-      segmentStartRef.current = null;
+    // eslint-disable-next-line react/purity -- event handler, not render
+    const now = Date.now();
+    if (segmentStartMs !== null) {
+      setAccumulatedMs((prev) => prev + (now - segmentStartMs));
+      setSegmentStartMs(null);
     }
-    setNowMs(Date.now());
+    setNowMs(now);
     setPhase("paused");
   };
 
   const handleResume = () => {
-    segmentStartRef.current = Date.now();
-    setNowMs(Date.now());
+    // eslint-disable-next-line react/purity -- event handler, not render
+    const now = Date.now();
+    setSegmentStartMs(now);
+    setNowMs(now);
     setPhase("running");
   };
 
   const handleReset = () => {
-    segmentStartRef.current = null;
-    accumulatedRef.current = 0;
+    setSegmentStartMs(null);
+    setAccumulatedMs(0);
     completedRef.current = false;
+    // eslint-disable-next-line react/purity -- event handler, not render
     setNowMs(Date.now());
     setPhase("idle");
   };
@@ -102,6 +112,7 @@ export function FocusTimer(props: {
     if (phase !== "idle") return;
     setPlannedMinutes(minutes);
     setCustomMinutes(String(minutes));
+    // eslint-disable-next-line react/purity -- event handler, not render
     setNowMs(Date.now());
   };
 

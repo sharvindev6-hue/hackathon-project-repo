@@ -218,7 +218,7 @@ export function PlacementView({ go }: { go: (v: ViewName, opts?: NavOpts) => voi
     const totalCorrect = Object.values(answeredItems)
       .reduce((n, items) => n + items.filter((i) => i.correct).length, 0);
     return { weakest, weakestAcc, firstLesson, totalAnswered, totalCorrect };
-  }, [phase, answeredItems, plans, masteredList]);
+  }, [phase, answeredItems, plans, masteredList, focused, profile, grade]);
 
   if (phase === "intro") {
     return (

@@ -122,11 +122,18 @@ export function Quiz(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?.id, index, questions]);
 
-  // Per-question elapsed timer, timestamp-based.
+  // Per-question elapsed timer, timestamp-based. The zero reset is a
+  // render-phase adjust keyed by phase+index; the effect only owns the
+  // interval + start timestamp.
+  const timerKey = `${phase}:${index}`;
+  const [prevTimerKey, setPrevTimerKey] = useState(timerKey);
+  if (timerKey !== prevTimerKey) {
+    setPrevTimerKey(timerKey);
+    setElapsedMs(0);
+  }
   useEffect(() => {
     if (phase !== "playing") return;
     questionStartRef.current = Date.now();
-    setElapsedMs(0);
     const id = window.setInterval(() => {
       if (answeredRef.current) return; // freeze the clock once answered
       setElapsedMs(Date.now() - questionStartRef.current);
