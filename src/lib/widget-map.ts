@@ -1,7 +1,7 @@
 /**
  * Topic → widget registry for the "Explore it" section in Lesson.
  *
- * Source of truth: VISUAL-MATH.md §1 catalog (74 mathematics topics).
+ * Source of truth: docs/VISUAL-MATH.md §1 catalog (74 mathematics topics).
  * This map follows its rows exactly:
  *
  * - Interactive topics map to their catalog widget. The last two —
@@ -10,9 +10,9 @@
  * - Partial topics (3) ARE included: the catalog names an interactive
  *   sub-strand for each (triangle-lab, percent-bar, bar-chart-builder).
  * - Formerly-Static topics (9) ARE now included with honest static
- *   visuals (contract C2 in EVERY-QUESTION.md): code traces, the modelling
+ *   visuals (contract C2 in docs/EVERY-QUESTION.md): code traces, the modelling
  *   cycle, orthographic views, derivative-rule trees, and sampling choice
- *   cards — steppers/selectors, never fake drag charts (VISUAL-MATH.md
+ *   cards — steppers/selectors, never fake drag charts (docs/VISUAL-MATH.md
  *   §211-215 pedagogy binding). Every mathematics topic (74) now maps.
  *
  * Linear topics: the catalog puts `math-linear-functions-graphs` and

@@ -3,7 +3,7 @@ import { reviewOffsets } from "./plan";
 import { addDays, diffDays, todayDateOnly } from "./dates";
 
 /**
- * Personal study-plan engine (contract C3, EVERY-QUESTION.md).
+ * Personal study-plan engine (contract C3, docs/EVERY-QUESTION.md).
  *
  * Pure and deterministic given `startDate` + `makeId`: no wall-clock or
  * randomness is consulted except inside the default id generator, which
@@ -41,7 +41,7 @@ import { addDays, diffDays, todayDateOnly } from "./dates";
  *   prerequisites (no learn block) do not gate their dependents.
  * - "Attempted" for `get-ahead` means the mastery map has an entry for
  *   the topic; a missing probability sorts as 0.5 (the learner-model
- *   prior for unseen topics, ADAPTIVE-LEARNING.md §5).
+ *   prior for unseen topics, docs/ADAPTIVE-LEARNING.md §5).
  */
 
 export interface PersonalPlanInput {

@@ -90,7 +90,7 @@ and the XP league is a private tier for the student, not a public leaderboard fo
 
 ### Presentation — 15 pts
 - One 90-second story, told live: hook → grade pick → Placement Check (adaptive difficulty +
-  per-subject map) → first lesson → Path node → quest claim → Dashboard recommendation. Full timed script with exact clicks: `DEMO.md`.
+  per-subject map) → first lesson → Path node → quest claim → Dashboard recommendation. Full timed script with exact clicks: `docs/DEMO.md`.
 
 ## Demo video outline (90 seconds, shot list)
 
@@ -106,7 +106,7 @@ and the XP league is a private tier for the student, not a public leaderboard fo
 | 1:15–1:24 | Next step | Dashboard *Next best step* + *Recommended for you* → **Start lesson** |
 | 1:24–1:30 | Close | "Not an answer machine. A tutor that makes you do the thinking — and proves it worked." |
 
-Fallback lines for every beat are in `DEMO.md` — if a live click fails, the narration never stops.
+Fallback lines for every beat are in `docs/DEMO.md` — if a live click fails, the narration never stops.
 
 ## Submission checklist
 
@@ -114,7 +114,7 @@ Fallback lines for every beat are in `DEMO.md` — if a live click fails, the na
 - [ ] **Deploy production:** `npx vercel deploy --prod` (Vercel config in `vercel.json`; zero env vars). Paste the live URL at the top of this file and into Devpost.
 - [ ] **Verify the deployed build:** `npm test` green, `npm run build` succeeds, and the *deployed* URL loads with no console errors.
 - [ ] **Devpost fields:** project title *Studium*; tagline = the 2-sentence pitch above; description = "What it is" + Features sections pasted in; live demo URL; repo URL; video URL (unlisted); team member emails/names as registered; any track/category fields per Ryze instructions.
-- [ ] **Video:** record from `DEMO.md` (90s), upload unlisted, link it.
+- [ ] **Video:** record from `docs/DEMO.md` (90s), upload unlisted, link it.
 - [ ] **Screenshots** (upload in this order): ① Placement results per-subject map ② Lesson — Worked example + Steps ③ Path trail with START node and quest card ④ Dashboard *Next best step* / *Recommended for you* ⑤ Quiz with explanation ("the why") ⑥ Syllabus view (e.g. MTH1W unit expanded).
 - [ ] **Counts sanity:** grep docs for stale numbers before submitting — library is **231 topics · 861 questions · 462 seed flashcards** everywhere (see `README.md`).
 - [ ] **Final proofread:** pitch, links, team names, and that no placeholder bracket text remains in the Devpost form.
@@ -133,4 +133,4 @@ Then: finish the 30-second onboarding → **Placement** → **Start first lesson
 Vite + React + TypeScript + Zustand, local-first persistence, and a curriculum library assembled
 in `src/data/curriculum.ts` from 24 starter topics mapped into Ontario grades plus 160 authored
 syllabus entries (144 core + 16 Grade 11–12 pathway electives), each with 3 questions and 2
-flashcards. See `README.md` for architecture and `SYLLABUS.md` for the course map.
+flashcards. See `README.md` for architecture and `docs/SYLLABUS.md` for the course map.

@@ -4,7 +4,7 @@ import type { AuthUser } from "../types";
 
 /**
  * Official Google sign-in button (GIS), or an honest fallback explaining
- * that Google keys aren't configured in this build (see AUTH.md) — guest and
+ * that Google keys aren't configured in this build (see docs/AUTH.md) — guest and
  * demo accounts remain available either way.
  */
 export function GoogleSignIn({
@@ -36,7 +36,7 @@ export function GoogleSignIn({
         <strong>Google sign-in isn't configured in this build yet.</strong>
         <span>
           Add a free Google OAuth client id as <code>VITE_GOOGLE_CLIENT_ID</code> (5 minutes — see{" "}
-          <code>AUTH.md</code>), then rebuild. Until then, continue as guest or try a demo
+          <code>docs/AUTH.md</code>), then rebuild. Until then, continue as guest or try a demo
           account below — each gets its own private workspace on this device.
         </span>
       </div>

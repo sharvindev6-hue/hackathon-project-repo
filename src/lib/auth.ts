@@ -4,7 +4,7 @@ import type { AuthUser } from "../types";
  * Google sign-in via Google Identity Services (GIS) — the official
  * "Sign in with Google" button/prompt, no backend and no npm dependency.
  *
- * Configure with VITE_GOOGLE_CLIENT_ID (see AUTH.md). Without it the app
+ * Configure with VITE_GOOGLE_CLIENT_ID (see docs/AUTH.md). Without it the app
  * falls back to guest + clearly-labelled local demo accounts, so every
  * per-user flow is still demonstrable.
  *
@@ -14,7 +14,7 @@ import type { AuthUser } from "../types";
  * "someone on this shared browser can open another local workspace". For a
  * production multi-device service, verify the Google ID token on a server
  * (Firebase Auth or your own backend + a database such as MongoDB Atlas) —
- * see AUTH.md. The AuthUser shape is identical either way.
+ * see docs/AUTH.md. The AuthUser shape is identical either way.
  */
 
 export const GOOGLE_CLIENT_ID: string =
@@ -120,7 +120,7 @@ let initializedFor: string | null = null;
 
 async function ensureInitialized(onUser: (u: AuthUser) => void, onError: (m: string) => void): Promise<GoogleId | null> {
   if (!googleConfigured) {
-    onError("Google sign-in is not configured in this build (missing VITE_GOOGLE_CLIENT_ID). See AUTH.md.");
+    onError("Google sign-in is not configured in this build (missing VITE_GOOGLE_CLIENT_ID). See docs/AUTH.md.");
     return null;
   }
   try {

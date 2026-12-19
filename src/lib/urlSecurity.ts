@@ -8,7 +8,7 @@
  *
  * Rules: HTTPS only, except loopback HTTP for local dev proxies
  * (localhost / 127.0.0.1 / [::1]). No username/password in the URL.
- * This mirrors the Cloudflare CSP `connect-src` policy (SECURITY.md):
+ * This mirrors the Content-Security-Policy `connect-src` policy in `public/_headers`:
  * `http:` endpoints are blocked at the browser level too.
  */
 

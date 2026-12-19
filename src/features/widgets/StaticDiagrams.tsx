@@ -1,8 +1,8 @@
 /**
- * StaticDiagrams — honest interactive visuals for the 9 topics VISUAL-MATH.md
- * §1 delivered as Static (contract C2 in EVERY-QUESTION.md, Ben Osei).
+ * StaticDiagrams — honest interactive visuals for the 9 topics docs/VISUAL-MATH.md
+ * §1 delivered as Static (contract C2 in docs/EVERY-QUESTION.md).
  *
- * Pedagogy binding (VISUAL-MATH.md §211-215): these objectives are reading
+ * Pedagogy binding (docs/VISUAL-MATH.md §211-215): these objectives are reading
  * code, judging a whole modelling process, projecting 3D→2D, choosing a
  * symbolic differentiation rule, and making a sampling design decision
  * BEFORE data exists. A drag chart would hide the syntax/judgement being
