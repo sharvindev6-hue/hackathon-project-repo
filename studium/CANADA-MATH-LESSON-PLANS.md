@@ -1,7 +1,7 @@
 # Studium — Canada Mathematics Lesson Plans (K–12, all jurisdictions)
 
 **Date:** 13 Dec 2026 · **Companion:** `CANADA-MATH-RESEARCH.md` (jurisdictions, course catalogue,
-sources, confidence tags) · `src/data/canada-math.ts` (machine-readable registry generated from
+sources, confidence tags) · `src/data/canada-math.ts` (former machine-readable registry, generated from; removed from the shipped app — recoverable from git history)
 this file — do not hand-edit counts there without regenerating).
 
 **What this file is.** A complete, buildable lesson-plan set for **every named mathematics course
@@ -659,7 +659,7 @@ keyboard equivalents, reduced-motion).
 
 Lesson IDs are unique and contiguous per family (`gk, g1…g9, c10, pc, calc, found, work, data,
 geom` — 272 canonical lessons, every one referenced by at least one course); every Part C range endpoint exists in Parts A–B. The
-machine-readable mirror is `src/data/canada-math.ts` with a test asserting exactly those
+machine-readable mirror was `src/data/canada-math.ts` (removed from the shipped app; see git history) with a test asserting exactly those
 invariants — regenerate it from this file whenever a lesson is added, never hand-edit counts.
 
 **Remaining honest limits:** ◐ rows in Part C (PEI codes/calculus offering, NB 120A/B split,

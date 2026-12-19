@@ -2,10 +2,7 @@
 
 **Study calmly. Remember deeply.**
 
-> Studium is an offline-first AI study companion that takes Ontario students in Grades 7–12 from
-> "I don't get this" to a proven, exam-ready skill in ten calm minutes a day.
-> No account, no API key, no wifi required after the first visit — it teaches first, makes the
-> student do the thinking, and proves it worked.
+> Studium is an AI study companion that takes Ontario students in Grades 7–12 from "I don't get this" to a proven, exam-ready skill in ten calm minutes a day. No account and no API key to start — it teaches first, makes the student do the thinking, and proves it worked.
 
 **Live demo:** [PASTE DEPLOYED URL HERE] · **Repo:** [PASTE REPO URL HERE]
 **Deadline:** Dec 17, 11:45 PM PST · **Judging:** Innovation 20 · Impact 25 · Technical 25 · Design 15 · Presentation 15
@@ -31,7 +28,7 @@ on the first unfamiliar question. Studium closes that gap with one short daily l
 
 The library is the whole Ontario syllabus for Grades 7–12 across six subjects (Mathematics,
 Science, English, History, Geography, Computer Science):
-**215 topics · 717 quiz questions · 430 seed flashcards** — 3 questions and 2 cards per topic,
+**231 topics · 861 quiz questions · 462 seed flashcards** — 3–5 questions and 2 cards per topic,
 including Grade 11–12 pathway electives (BIO3U, SCH3U, MDM4U, MCV4U) on top of the core courses
 (MTH1W, SNC1W, ENG1W, CHC1W, CGC1W, MPM2D, ICS2O, MCR3U, SPH3U, ENG4U, ICS4U…).
 Expectations are **paraphrased for study** in Studium's own words — course codes follow Ontario's
@@ -45,25 +42,24 @@ and the XP league is a private tier for the student, not a public leaderboard fo
 ## Features, mapped to the judging criteria
 
 ### Innovation — 20 pts
-- **Offline-first, no-key tutor.** A built-in curriculum engine teaches, solves maths
+- **No-key tutor, honest about its limits.** A built-in curriculum engine teaches, solves maths
   step-by-step with a safe hand-written parser (tokenizer → recursive-descent parser → evaluator;
   **no `eval`**, with injection-rejection tests), summarises pasted notes extractively, quizzes
-  from due cards, and grades free-text answers. When it doesn't know something offline it says
+  from due cards, and grades free-text answers. When it doesn't know something it says
   so and points to the closest topics — it never invents facts.
 - **Lesson-first placement loop.** Placement (adaptive difficulty: correct → harder, miss → easier)
   → the weakest subject's first lesson → lesson-first topics → Path unlocking. Most apps start
   with a question bank; Studium starts by finding the right starting point, then teaches before it tests.
 - **Optional BYOK AI.** Paste any OpenAI-compatible endpoint + model + key in Settings and the
   same Socratic tutor runs on a frontier model. The key stays in the browser, is isolated in its
-  own storage key, is excluded from backups, and any failure falls back to the offline tutor.
+  own storage key, is excluded from backups, and any failure falls back to the built-in tutor.
 
 ### Impact — 25 pts
-- **Free, whole-syllabus, no barrier to start.** Grades 7–12, six subjects, 215 topics — inside a
+- **Free, whole-syllabus, no barrier to start.** Grades 7–12, six subjects, 231 topics — inside a
   valuable interaction in under a minute: no account, no install required, no API key.
-- **Works where students actually are.** After the first visit the installable PWA works fully
-  offline (service-worker app shell, stale-while-revalidate assets) — on school Chromebooks,
-  buses, and cottages with no wifi; data never leaves the device, which is the privacy story
-  parents and school boards trust.
+- **Works where students actually are.** It runs in the browser on school Chromebooks with
+  nothing to install and no account to create; data never leaves the device, which is the
+  privacy story parents and school boards trust.
 - **A plan, not just content.** The Planner turns a grade + target date into a dated study plan
   in prerequisite order (new topic/day, practice next day, spaced reviews +3/+7/+14, light
   Sundays, mock test before the target). The Duolingo-style Path turns the same syllabus into a
@@ -78,9 +74,9 @@ and the XP league is a private tier for the student, not a public leaderboard fo
   across subjects, weakest subject drives the first-lesson recommendation (`src/features/Placement.tsx`).
 - **Sanitized local-first persistence** — versioned storage, corrupt-data backup + reseed,
   sanitized rehydration of progress/placement/lesson state.
-- **PWA** — web app manifest + service worker (network-first navigations, stale-while-revalidate
-  assets, cache versioning), registered in production builds only. See `OFFLINE.md`.
-- **Test suite** — 90+ automated Vitest tests over SM-2, the safe maths parser (including
+- **Installable PWA shell** — web app manifest + service worker with cache versioning,
+  registered in production builds only (`public/manifest.webmanifest`, `public/sw.js`).
+- **Test suite** — 412 automated Vitest tests across 28 files over SM-2, the safe maths parser (including
   injection rejection), tutor intents, grading, placement/insights, plans, path unlocking, and
   storage sanitization. Pure logic in `src/lib/` has zero React imports.
 - **Safe rendering** — tutor/LLM text is always rendered as plain text, never HTML injection.
@@ -94,8 +90,7 @@ and the XP league is a private tier for the student, not a public leaderboard fo
 
 ### Presentation — 15 pts
 - One 90-second story, told live: hook → grade pick → Placement Check (adaptive difficulty +
-  per-subject map) → first lesson → Path node → quest claim → Dashboard recommendation →
-  offline reload. Full timed script with exact clicks: `DEMO.md`.
+  per-subject map) → first lesson → Path node → quest claim → Dashboard recommendation. Full timed script with exact clicks: `DEMO.md`.
 
 ## Demo video outline (90 seconds, shot list)
 
@@ -108,7 +103,7 @@ and the XP league is a private tier for the student, not a public leaderboard fo
 | 0:50–1:00 | Learn | Lesson chips: Idea → Worked example → Steps → Try it yourself |
 | 1:00–1:08 | Path | Winding trail, pulsing START node, tap an unlocked node |
 | 1:08–1:15 | Quests | Today's quests progress bars → **Claim +50 XP bonus** |
-| 1:15–1:24 | Next step | Dashboard *Next best step* + *Recommended for you* → toggle offline → reload: app still works |
+| 1:15–1:24 | Next step | Dashboard *Next best step* + *Recommended for you* → **Start lesson** |
 | 1:24–1:30 | Close | "Not an answer machine. A tutor that makes you do the thinking — and proves it worked." |
 
 Fallback lines for every beat are in `DEMO.md` — if a live click fails, the narration never stops.
@@ -117,11 +112,11 @@ Fallback lines for every beat are in `DEMO.md` — if a live click fails, the na
 
 - [ ] **Ryze Submission ID** received and copied into the Devpost form exactly as issued — do not submit without it.
 - [ ] **Deploy production:** `npx vercel deploy --prod` (Vercel config in `vercel.json`; zero env vars). Paste the live URL at the top of this file and into Devpost.
-- [ ] **Verify the deployed build:** `npm test` green, `npm run build` succeeds, and on the *deployed* URL confirm the service worker registers (DevTools → Application) and the app reloads offline — the SW only registers in production builds, not `npm run dev`. See `OFFLINE.md`.
+- [ ] **Verify the deployed build:** `npm test` green, `npm run build` succeeds, and the *deployed* URL loads with no console errors.
 - [ ] **Devpost fields:** project title *Studium*; tagline = the 2-sentence pitch above; description = "What it is" + Features sections pasted in; live demo URL; repo URL; video URL (unlisted); team member emails/names as registered; any track/category fields per Ryze instructions.
-- [ ] **Video:** record from `DEMO.md` (90s), upload unlisted, link it. Rehearse the offline toggle once on the deployed URL before filming.
+- [ ] **Video:** record from `DEMO.md` (90s), upload unlisted, link it.
 - [ ] **Screenshots** (upload in this order): ① Placement results per-subject map ② Lesson — Worked example + Steps ③ Path trail with START node and quest card ④ Dashboard *Next best step* / *Recommended for you* ⑤ Quiz with explanation ("the why") ⑥ Syllabus view (e.g. MTH1W unit expanded).
-- [ ] **Counts sanity:** grep docs for stale numbers before submitting — library is **215 topics · 717 questions · 430 seed flashcards** everywhere (see `README.md`).
+- [ ] **Counts sanity:** grep docs for stale numbers before submitting — library is **231 topics · 861 questions · 462 seed flashcards** everywhere (see `README.md`).
 - [ ] **Final proofread:** pitch, links, team names, and that no placeholder bracket text remains in the Devpost form.
 
 ## Try it

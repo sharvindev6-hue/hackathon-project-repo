@@ -1,7 +1,7 @@
 # Studium — Mathematics in Canada: Pan-Canadian Research Dossier
 
 **Date:** 13 December 2026 · **Status:** Research + build specification. Companion to
-`CANADA-MATH-LESSON-PLANS.md` (the lesson plans) and `src/data/canada-math.ts` (machine-readable
+`CANADA-MATH-LESSON-PLANS.md` (the lesson plans) and `src/data/canada-math.ts` (former machine-readable
 registry). Ontario Grades 7–12 was researched separately and remains authoritative for Ontario
 (`MATH-RESEARCH.md`, `MATH-PATHWAY.md`, `MATH-ASSESSMENT.md`) — this dossier covers **all 13
 Canadian jurisdictions, Kindergarten–Grade 12**, and shows how they map onto one teachable spine.
@@ -180,7 +180,7 @@ single-intake systems), except Québec where *préscolaire* (4–5/kindergarten)
 ## 7. What already exists in Studium (do not rebuild)
 
 Ontario Grades 7–12 mathematics is already authored as **67 topics** (36 original + 31 pathway
-topics) with 215-topic library wiring, question bank, cards, the Math Pathway route map, and the
+topics) with 231-topic library wiring, question bank, cards, the Math Pathway route map, and the
 visual widget library (`VISUAL-MATH.md`): *number-line, integer-chips, fraction-bars, percent-bar,
 place-value, coordinate-plane, pythagoras, triangle-lab, circle-measure, linear-explorer,
 function-grapher, algebra-balance, rate-secant, spinner, bar-chart-builder, box-plot* — all bound
@@ -191,7 +191,7 @@ to the **Predict → Explore → Check** shell. The pan-Canada work is therefore
    Pre-Calculus chain, Atlantic/Québec course names) — mapped to canonical lessons in Part C,
    most reusing existing widget families.
 3. **Re-label, don't duplicate:** an AB 30-1 lesson and an ON MHF4U lesson on logarithms are the
-   *same lesson* with different exam tags. The registry in `src/data/canada-math.ts` stores one
+   *same lesson* with different exam tags. The former registry in `src/data/canada-math.ts` (removed from the shipped app) stored one
    canonical lesson and many course aliases.
 
 ---

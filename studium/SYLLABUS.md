@@ -4,10 +4,8 @@ Studium's library covers Ontario Grades 7–12 core topics across six subjects (
 Every topic carries its Ontario grade, course, strand/unit, paraphrased curriculum expectations,
 and the topics that should be learned before it.
 
-**Totals:** 215 topics · 717 quiz questions (3 per topic; the 36 original mathematics topics expanded to 5) · 430 seed flashcards (2 per topic)
-· 191 authored syllabus entries (144 core = 4 per grade × subject, + 16 Grade 11–12 pathway
- electives: BIO3U, SCH3U, MDM4U, MCV4U, + 31 Grades 7–12 mathematics pathway topics
- covering every Ontario math strand and course route) + 24 starter topics mapped into grades.
+**Totals:** 231 topics · 861 quiz questions (5 on 84 expanded topics, 3 on the rest) · 462 seed flashcards (2 per topic)
+· 207 authored syllabus entries (73 junior + 80 senior core, + 16 Grade 11–12 pathway electives: BIO3U, SCH3U, MDM4U, MCV4U, + 38 Grades 7–12 mathematics pathway topics covering every Ontario math strand and course route) + 24 starter topics mapped into grades.
 
 ## Courses by grade
 
